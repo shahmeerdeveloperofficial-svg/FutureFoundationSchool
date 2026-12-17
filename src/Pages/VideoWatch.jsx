@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link } from "react-router";
+import { Link, useParams } from "react-router";
 import { Layout } from "../layout/Index";
 import DreamVideo from "../assets/video/DREAM.mp4";
 import VideoThumb from "../assets/images/gallery/ffs_gallery_01.webp";
@@ -10,14 +10,261 @@ import {
   FaWhatsapp,
   FaCog,
   FaBriefcase,
+  FaPlay,
+  FaCalendarAlt,
+  FaArrowRight,
 } from "react-icons/fa";
 import { useCampusVideoConfig } from "../utils/useCampusVideoConfig";
 import { parseVideoSource } from "../utils/videoConfig";
 import { ManageVideoModal } from "../Components/VideoSuite/VideoModals";
+import { getRelatedVideos, getVideoBySlug } from "../Data/videos";
+import { VideoCard } from "../Components/VideoSuite/VideoCard";
+
+const RELATED_LABELS = {
+  "/physical-development": "Learn more about our sports and physical development",
+  "/intellectual-development": "Explore our Talent Hunt and intellectual development program",
+  "/outdoor-educational-trips": "Explore our outdoor educational trips and student excursions",
+  "/steam": "Explore our STEAM education and model exhibitions",
+  "/ai-robotics": "Learn more about our AI & Robotics curriculum",
+  "/montessori-wing": "Explore our Montessori Wing for early childhood learning",
+  "/quran-o-seerat": "Learn more about our Qur'an & Seerat curriculum",
+  "/facilities": "Explore our campus facilities and learning environment",
+  "/our-campuses": "Find Future Foundation School campuses near you",
+};
+
+const LiteYouTubePlayer = ({ youtubeId, title, thumbnail, thumbnailFallback }) => {
+  const [activated, setActivated] = useState(false);
+
+  if (activated) {
+    return (
+      <iframe
+        src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`}
+        title={title}
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowFullScreen
+        style={{ width: "100%", height: "100%", border: 0 }}
+      />
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={() => setActivated(true)}
+      aria-label={`Play video: ${title}`}
+      className="border-0 p-0 position-relative w-100 h-100 bg-dark"
+      style={{ cursor: "pointer", display: "block" }}
+    >
+      <picture>
+        {thumbnail && <source srcSet={thumbnail} type="image/webp" />}
+        <img
+          src={thumbnailFallback || thumbnail}
+          alt={title}
+          width="1280"
+          height="720"
+          style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+        />
+      </picture>
+      <span
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          background: "rgba(6, 29, 82, 0.28)",
+        }}
+      >
+        <span
+          style={{
+            width: "76px",
+            height: "76px",
+            borderRadius: "50%",
+            background: "rgba(248, 209, 94, 0.96)",
+            color: "#061D52",
+            display: "inline-flex",
+            alignItems: "center",
+            justifyContent: "center",
+            boxShadow: "0 10px 28px rgba(0, 0, 0, 0.45)",
+          }}
+        >
+          <FaPlay style={{ fontSize: "1.55rem", marginLeft: "4px" }} />
+        </span>
+      </span>
+    </button>
+  );
+};
+
+const DataDrivenWatchView = ({ video }) => {
+  const cleanTitle = video.title.replace(/\s*\|\s*Future Foundation School.*$/i, "");
+  const relatedVideos = getRelatedVideos(video.slug, 3);
+  const formattedDate = video.uploadDate
+    ? new Date(video.uploadDate).toLocaleDateString("en-PK", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      })
+    : "";
+  const relatedLabel =
+    RELATED_LABELS[video.relatedPage] || "Explore related school program";
+
+  return (
+    <Layout>
+      <main
+        className="container-fluid p-0"
+        style={{
+          backgroundColor: "#061D52",
+          color: "#ffffff",
+          minHeight: "100vh",
+          paddingTop: "108px",
+          paddingBottom: "64px",
+        }}
+      >
+        <div className="container">
+          {/* Visible Breadcrumb: Home > Videos > Video title */}
+          <nav aria-label="breadcrumb" className="mb-3">
+            <ol className="breadcrumb mb-0" style={{ background: "transparent", fontSize: "0.92rem" }}>
+              <li className="breadcrumb-item">
+                <Link to="/" style={{ color: "#F8D15E", textDecoration: "none" }}>
+                  Home
+                </Link>
+              </li>
+              <li className="breadcrumb-item">
+                <Link to="/videos" style={{ color: "#F8D15E", textDecoration: "none" }}>
+                  Videos
+                </Link>
+              </li>
+              <li className="breadcrumb-item active text-white" aria-current="page">
+                {cleanTitle}
+              </li>
+            </ol>
+          </nav>
+
+          {/* Primary Content: Video Player Above the Fold */}
+          <section aria-label={cleanTitle}>
+            <div
+              className="ratio ratio-16x9 mb-4 shadow-lg"
+              style={{
+                borderRadius: "18px",
+                overflow: "hidden",
+                backgroundColor: "#030E29",
+                border: "2px solid #D4AF37",
+              }}
+            >
+              {video.youtubeId ? (
+                <LiteYouTubePlayer
+                  youtubeId={video.youtubeId}
+                  title={video.title}
+                  thumbnail={video.thumbnail}
+                  thumbnailFallback={video.thumbnailFallback}
+                />
+              ) : (
+                <video
+                  controls
+                  preload="none"
+                  playsInline
+                  poster={video.thumbnailFallback || video.thumbnail}
+                  width="1280"
+                  height="720"
+                  aria-label={video.title}
+                  style={{ width: "100%", height: "100%", objectFit: "contain", backgroundColor: "#000" }}
+                >
+                  <source src={video.videoFile} type="video/mp4" />
+                  Your browser does not support HTML5 video playback.
+                </video>
+              )}
+            </div>
+
+            <div className="p-4 rounded-4 mb-5" style={{ backgroundColor: "#0A256B", border: "1px solid rgba(248, 209, 94, 0.25)" }}>
+              {video.category && (
+                <span
+                  className="badge rounded-pill px-3 py-2 mb-2"
+                  style={{ backgroundColor: "#0B43BD", color: "#F8D15E", fontSize: "0.8rem" }}
+                >
+                  {video.category}
+                </span>
+              )}
+              <h1 className="h2 fw-bold text-white mb-3" style={{ fontFamily: "'Montserrat', sans-serif" }}>
+                {cleanTitle}
+              </h1>
+              <p className="mb-3" style={{ color: "#E0ECFF", fontSize: "1.03rem", lineHeight: 1.7 }}>
+                {video.description}
+              </p>
+              <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 pt-2 border-top border-secondary">
+                {formattedDate && (
+                  <span className="small d-inline-flex align-items-center gap-2" style={{ color: "#CBD5E1" }}>
+                    <FaCalendarAlt aria-hidden="true" style={{ color: "#F8D15E" }} />
+                    Published: <time dateTime={video.uploadDate}>{formattedDate}</time>
+                  </span>
+                )}
+                {video.relatedPage && (
+                  <Link
+                    to={video.relatedPage}
+                    className="btn btn-warning fw-bold px-4 py-2 rounded-pill d-inline-flex align-items-center gap-2"
+                    style={{ backgroundColor: "#F8D15E", color: "#061D52", border: "none" }}
+                  >
+                    <span>{relatedLabel}</span>
+                    <FaArrowRight aria-hidden="true" style={{ fontSize: "0.82rem" }} />
+                  </Link>
+                )}
+              </div>
+            </div>
+          </section>
+
+          {/* More Videos Section: 3 other videos from src/Data/videos.js */}
+          {relatedVideos.length > 0 && (
+            <section className="pt-2" aria-label="More videos">
+              <div className="d-flex justify-content-between align-items-center mb-4">
+                <h2 className="h4 fw-bold text-white mb-0">More Videos</h2>
+                <Link to="/videos" className="text-decoration-none fw-semibold" style={{ color: "#F8D15E" }}>
+                  View All Videos &rarr;
+                </Link>
+              </div>
+              <div className="row g-4">
+                {relatedVideos.map((item) => (
+                  <div className="col-md-4" key={item.slug}>
+                    <VideoCard video={item} headingTag="h3" />
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
+      </main>
+    </Layout>
+  );
+};
 
 export const VideoWatch = () => {
+  const { slug } = useParams();
+  const matchedVideo = slug ? getVideoBySlug(slug) : null;
+
   const [videoConfig, setVideoConfig] = useCampusVideoConfig();
   const [managerOpen, setManagerOpen] = useState(false);
+
+  if (slug && matchedVideo) {
+    return <DataDrivenWatchView video={matchedVideo} />;
+  }
+
+  if (slug && !matchedVideo) {
+    return (
+      <Layout>
+        <main className="container-fluid py-5 text-center" style={{ backgroundColor: "#061D52", color: "#ffffff", minHeight: "75vh", paddingTop: "140px" }}>
+          <div className="container py-5">
+            <h1 className="h2 fw-bold mb-3">Video Not Found</h1>
+            <p className="mb-4" style={{ color: "#D6E4FF" }}>
+              The requested video page is not available. Browse all published school videos below.
+            </p>
+            <Link to="/videos" className="btn btn-warning fw-bold px-4 py-2 rounded-pill">
+              View All School Videos
+            </Link>
+          </div>
+        </main>
+      </Layout>
+    );
+  }
+
   const parsed = parseVideoSource(videoConfig.videoUrl, DreamVideo);
   const poster = videoConfig.posterUrl || VideoThumb;
 
@@ -30,6 +277,9 @@ export const VideoWatch = () => {
             <ol className="breadcrumb mb-0" style={{ background: "transparent", fontSize: "0.95rem" }}>
               <li className="breadcrumb-item">
                 <Link to="/" style={{ color: "#F8D15E", textDecoration: "none" }}>Home</Link>
+              </li>
+              <li className="breadcrumb-item">
+                <Link to="/videos" style={{ color: "#F8D15E", textDecoration: "none" }}>Videos</Link>
               </li>
               <li className="breadcrumb-item active text-white" aria-current="page">
                 Campus Video Tour
