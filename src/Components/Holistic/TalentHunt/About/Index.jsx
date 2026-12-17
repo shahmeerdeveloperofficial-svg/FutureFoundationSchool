@@ -1,3 +1,4 @@
+import { RelatedVideoLink } from "../../../VideoSuite/RelatedVideoLink";
 import React, { useEffect } from "react";
 import "./About.css";
 import TalentHuntLeft from "../../../../assets/images/holistic/talent_hunt_left.svg";
@@ -32,6 +33,7 @@ export const AboutSection = () => {
             <p className="talenthunt-about-desp">
               To put this philosophy into practice, Future Foundation Schools has designed a specialized Talent Development Program dedicated to identifying and nurturing our students' unique gifts. This program extends beyond traditional age or grade-level expectations, providing advanced challenges that align directly with each learner's individual interests and academic readiness. By doing so, we ensure that every student is continuously engaged, motivated, and empowered to excel.
             </p>
+            <RelatedVideoLink pagePath="/intellectual-development" />
           </div>
           <div className="col-lg-3 col-md-4 d-none d-lg-flex justify-content-center" data-aos="fade-left">
             <div className="talenthunt-img-wrapper">

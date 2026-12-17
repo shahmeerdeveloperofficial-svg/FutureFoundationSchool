@@ -106,6 +106,9 @@ export const Footer = () => {
                 <a href="/careers" className="footer_link">Staff Careers (Apply)</a>
               </li>
               <li>
+                <a href="/videos" className="footer_link">Videos</a>
+              </li>
+              <li>
                 <a href="/videos/our-school" className="footer_link">Campus Video Tour</a>
               </li>
               <li>

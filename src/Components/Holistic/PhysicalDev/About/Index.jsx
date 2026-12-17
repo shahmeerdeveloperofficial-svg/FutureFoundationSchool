@@ -1,3 +1,4 @@
+import { RelatedVideoLink } from "../../../VideoSuite/RelatedVideoLink";
 import React, { useEffect } from "react";
 import "./About.css";
 import PhysicalDevLeft from "../../../../assets/images/holistic/physical_dev_left.svg";
@@ -23,6 +24,7 @@ export const AboutSection = () => {
             <p className="phydev-about-desp">
               At Future Foundation Schools, we provide a robust platform for students to engage in sports, teaching them how to navigate competitive environments and gracefully handle both victory and defeat. These experiences emphasize the profound impact that physical education has on a child's social, emotional, and moral development, alongside building their physical strength and motor skills.
             </p>
+            <RelatedVideoLink pagePath="/physical-development" />
           </div>
           <div className="col-lg-3 col-md-4 d-none d-lg-flex justify-content-center" data-aos="fade-left">
             <div className="phydev-img-wrapper">

@@ -1,3 +1,4 @@
+import { RelatedVideoLink } from "../../../VideoSuite/RelatedVideoLink";
 import React, { useEffect } from "react";
 import "./About.css";
 import OutdoorTripsLeft from "../../../../assets/images/holistic/outdoor_trips_left.svg";
@@ -26,6 +27,7 @@ export const AboutSection = () => {
             <p className="oet-about-desp">
               At Future Foundation Schools, we meticulously organize outdoor educational visits and field trips to promote physical vitality, mental well-being, and self-confidence. Designed to be both engaging and balanced, these excursions provide hands-on activities that inspire students, helping them grow into healthier, happier, and more courageous individuals.
             </p>
+            <RelatedVideoLink pagePath="/outdoor-educational-trips" />
           </div>
           <div className="col-lg-3 col-md-4 d-none d-lg-flex justify-content-center" data-aos="fade-left">
             <div className="oet-img-wrapper">
