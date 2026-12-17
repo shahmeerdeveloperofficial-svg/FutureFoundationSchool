@@ -83,6 +83,7 @@ export const HeroSection = () => {
           loop
           playsInline
           preload="none"
+          aria-hidden="true"
           id="customVideo"
         >
           {videoSrc && <source src={videoSrc} type="video/mp4" />}
