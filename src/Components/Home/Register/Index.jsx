@@ -1,17 +1,9 @@
 import React, { useEffect } from "react";
 import "./Register.css";
-import Register from "../../../assets/images/register.png";
+import Register from "../../../assets/images/register.webp";
 import { MdArrowForward } from "react-icons/md";
-import AOS from "aos";
-import "aos/dist/aos.css";
 
 export const RegisterSection = () => {
-  useEffect(() => {
-    AOS.init({
-      offset: 300,
-      duration: 1000,
-    });
-  }, []);
 
   const handleContactNavigate = () => {
     window.location.href = "/contact-us";
@@ -21,7 +13,7 @@ export const RegisterSection = () => {
     <div className="container-fluid p-0 register_bg">
       <div className="row m-0 register_main">
         <div className="col-lg-6 p-0">
-          <img src={Register} alt="The Admission Process" data-aos="fade-up" loading="lazy" decoding="async" />
+          <img src={Register} alt="The Admission Process and Registration Guide" width="707" height="463" className="w-100 h-auto" data-aos="fade-up" loading="lazy" decoding="async" />
         </div>
         <div className="col-lg-6">
           <h2 className="reg_name" data-aos="fade-up">

@@ -10,8 +10,9 @@ import { ParentsSection } from "../Components/Home/Parents/Index";
 import { TeacherSection } from "../Components/Home/Teacher/Index";
 import { ProfessionalSection } from "../Components/Home/Professional/Index";
 import { GallerySection } from "../Components/Home/Gallery/Index";
+import { CampusVideoSection } from "../Components/Home/CampusVideo/Index";
 import { FaWhatsappSquare } from "react-icons/fa";
-import Scroll from "../assets/images/scroll.png";
+import Scroll from "../assets/images/scroll.webp";
 
 export const Home = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -44,6 +45,7 @@ export const Home = () => {
       <TeacherSection />
       <ProfessionalSection />
       <GallerySection />
+      <CampusVideoSection />
       <RegisterSection />
       {/* <NewsSection /> */}
       <ParentsSection />
@@ -92,7 +94,7 @@ export const Home = () => {
             (e.currentTarget.style.transform = "translateY(0)")
           }
         >
-          <img src={Scroll} alt="" aria-hidden="true" />
+          <img src={Scroll} alt="" width="40" height="40" aria-hidden="true" loading="lazy" decoding="async" />
         </button>
       )}
     </Layout>

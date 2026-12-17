@@ -1,15 +1,13 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router";
 import "./Leadership.css";
-import ChairmanImg from "../../../assets/images/owner.png";
-import DirectorImg from "../../../assets/images/director2.png";
-import CoDirectorImg from "../../../assets/images/doc/co-director-cutout.png";
-import OwnerBg from "../../../assets/images/owner_bg.png";
-import OwnerEllipse from "../../../assets/images/owner_ellipse.png";
+import ChairmanImg from "../../../assets/images/owner.webp";
+import DirectorImg from "../../../assets/images/director2.webp";
+import CoDirectorImg from "../../../assets/images/doc/co-director-cutout.webp";
+import OwnerBg from "../../../assets/images/owner_bg.webp";
+import OwnerEllipse from "../../../assets/images/owner_ellipse.webp";
 import { FaQuoteLeft, FaCrown } from "react-icons/fa";
 import { MdArrowForward } from "react-icons/md";
-import AOS from "aos";
-import "aos/dist/aos.css";
 
 const leadershipData = {
   chairman: {
@@ -21,7 +19,7 @@ const leadershipData = {
     imageClass: "",
     quoteTitle: "Truly A Great Place To Think, Discover & Grow!",
     message:
-      "We aim to inspire critical thinkers and encourage our students to perceive the world with curiosity and wonder. A key factor in your child's educational journey is the mentors they interact with. At Future Foundation School, our experienced, skillful, and dedicated faculty work collaboratively to meet the unique needs of every single pupil. When you entrust your child to us, you are joining a vibrant community that values their individuality, nurtures their talents, and partners with you to build a bright, purposeful future.",
+      "We inspire students to think critically and explore the world with curiosity. Dedicated teachers guide each child on their learning journey. At Future Foundation School, our caring faculty supports the individual needs of every pupil. When you join our school, we partner with you to nurture your child's talents and build a purposeful future.",
     linkUrl: "/chairman-message",
   },
   director: {
@@ -33,7 +31,7 @@ const leadershipData = {
     imageClass: "",
     quoteTitle: "Empowering Future Leaders & Inspiring Excellence!",
     message:
-      "As the Director, I am dedicated to ensuring that our students receive a holistic education that goes beyond academics, nurturing their unique talents and preparing them to lead with integrity, empathy, and resilience. Our educational framework combines modern digital methodologies with strong ethical values, creating a stimulating environment where every child is encouraged to question, experiment, collaborate, and excel.",
+      "We provide a balanced education that goes beyond textbooks. Our goal is to develop character, confidence, and leadership in every student. We combine modern digital tools with strong moral values. In our classrooms, children learn to question, create, work together, and achieve their best.",
     linkUrl: "/principal-message",
   },
   codirector: {
@@ -45,20 +43,13 @@ const leadershipData = {
     imageClass: "leadership_portrait_img--codirector",
     quoteTitle: "Leadership Is About Inspiring Others & Fostering Innovation!",
     message:
-      "As the Co-Director, I believe in fostering a culture of excellence, compassion, and innovation. Our primary goal is to provide students with the skills, mindset, and confidence they need to excel in a rapidly evolving global landscape. We place special emphasis on character building, interactive learning, and personalized attention to help every young learner discover their inner strengths and grow into empathetic, capable citizens.",
+      "We foster a culture of excellence, kindness, and innovation. Our primary goal is to give students the confidence and skills they need for a changing world. We focus on moral growth, hands-on learning, and personal care. Every child receives the support they need to thrive and become a responsible citizen.",
     linkUrl: "/philosophy",
   },
 };
 
 export const LeadershipSection = () => {
   const [activeKey, setActiveKey] = useState("chairman");
-
-  useEffect(() => {
-    AOS.init({
-      offset: 150,
-      duration: 800,
-    });
-  }, []);
 
   const activeLeader = leadershipData[activeKey];
 
@@ -73,7 +64,7 @@ export const LeadershipSection = () => {
           </div>
           <h2 className="leadership_main_title">Words of Wisdom from Our Leadership</h2>
           <p className="leadership_subtitle">
-            Meet the distinguished mentors guiding Future Foundation School &amp; College toward academic distinction and holistic character excellence.
+            Meet the distinguished mentors guiding Future Foundation School &amp; College toward academic excellence and strong character.
           </p>
         </div>
 
@@ -94,7 +85,11 @@ export const LeadershipSection = () => {
                     <img
                       src={leader.image}
                       alt={leader.name}
+                      width="88"
+                      height="88"
                       className={`leadership_nav_avatar ${leader.imageClass}`}
+                      loading="lazy"
+                      decoding="async"
                     />
                     {isActive && <span className="leadership_nav_active_ring" />}
                   </div>
@@ -121,16 +116,24 @@ export const LeadershipSection = () => {
                 <img
                   src={OwnerBg}
                   alt=""
+                  width="347"
+                  height="334"
                   className="leadership_portrait_bg"
                   aria-hidden="true"
+                  loading="lazy"
+                  decoding="async"
                 />
 
                 {/* Dashed Orbit Ring */}
                 <img
                   src={OwnerEllipse}
                   alt=""
+                  width="325"
+                  height="325"
                   className="leadership_portrait_ellipse"
                   aria-hidden="true"
+                  loading="lazy"
+                  decoding="async"
                 />
 
                 {/* Orbiting Blue Circle Animation */}
@@ -143,6 +146,8 @@ export const LeadershipSection = () => {
                   <img
                     src={activeLeader.image}
                     alt={activeLeader.name}
+                    width={activeKey === "codirector" ? 420 : 337}
+                    height={activeKey === "codirector" ? 594 : 337}
                     className={`leadership_portrait_img ${activeLeader.imageClass}`}
                     loading="lazy"
                     decoding="async"

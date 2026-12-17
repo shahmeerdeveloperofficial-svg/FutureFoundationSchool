@@ -1,18 +1,9 @@
 import React, { useEffect } from "react";
 import "../About/About.css";
 import { teamMembers } from "../../../Data/pro";
-import AOS from "aos";
-import "aos/dist/aos.css";
 
 export const TeacherSection = () => {
   const displayedMembers = teamMembers.slice(0, 3);
-
-  useEffect(() => {
-    AOS.init({
-      offset: 300,
-      duration: 1000,
-    });
-  }, []);
 
   return (
     <div className="container-fluid bg-white p-0">
@@ -32,12 +23,7 @@ export const TeacherSection = () => {
             </g>
           </svg>
         </div>
-        <h2 className="professional_title" data-aos="fade-up">
-          Meet Our Professional Team of
-        </h2>
-        <p className="professional_subtitle" data-aos="fade-up">
-          Teachers &amp; Trainers
-        </p>
+        <h2 className="professional_title" data-aos="fade-up">Meet Our Professional Team of Teachers &amp; Trainers</h2>
         <div className="d-flex justify-content-center" data-aos="fade-up">
           <p className="professional_desp">
             Our educators are committed to fostering meaningful learning experiences, guiding students with expertise and integrity. Through their dedication, they cultivate an environment where knowledge grows, skills strengthen, and every learner is encouraged to excel.
@@ -55,6 +41,8 @@ export const TeacherSection = () => {
                 <img
                   src={member.image}
                   alt={member.name}
+                  width="335"
+                  height="302"
                   className="img-fluid"
                   loading="lazy"
                   decoding="async"

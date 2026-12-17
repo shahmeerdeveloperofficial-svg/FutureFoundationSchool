@@ -1,32 +1,20 @@
-import React, { useEffect } from "react";
+import React from "react";
 import "./Hero.css";
-import AOS from "aos";
-import "aos/dist/aos.css";
 
 export const HeroSection = () => {
-  useEffect(() => {
-    AOS.init({
-      offset: 300,
-      duration: 1000,
-    });
-  }, []);
-
   return (
     <div className="container-fluid p-0 position-relative overflow-hidden">
-      <div className="hero_fac_bg">
+      <div className="hero_admissionNow_clean_bg">
         <div className="lms_overlay"></div>
-        <div className="lms_hero_content">
-          <h1 className="lms_hero_title admission_hero_title">
-            <span className="admission_hero_title_line admission_hero_title_line_red">
-              Admissions Open 2026-2027
-            </span>
-            <span className="admission_hero_title_line admission_hero_title_line_blue">
-              <strong>Future Foundation School & College</strong>
-            </span>
+        <div className="lms_hero_content admission_hero_content_clean">
+          <span className="admission_hero_badge">
+            Admissions Open 2026–2027 &bull; Staff Careers Open
+          </span>
+          <h1 className="admission_hero_title_clean">
+            Future Foundation School &amp; College
           </h1>
-          <p className="lms_heo_desp admission_hero_desp">
-            Play Group to F.Sc. <span className="lms-hero-breadcrumb-icon">&gt;</span>{" "}
-            Apply Now for Quality Education!
+          <p className="admission_hero_sub_clean">
+            Play Group to F.Sc. &bull; Online Admission &amp; Staff Application Portal
           </p>
         </div>
         <div className="hero_cloud_img" />

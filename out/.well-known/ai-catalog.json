@@ -1,0 +1,32 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Future Foundation School",
+    "documentationUrl": "https://futurefoundationschool.edu.pk/llms.txt",
+    "logoUrl": "https://futurefoundationschool.edu.pk/logo.png"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:futurefoundationschool:knowledge:school-profile",
+      "displayName": "Future Foundation School LLMs Info",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "url": "https://futurefoundationschool.edu.pk/llms.txt",
+      "representativeQueries": [
+        "Future Foundation School admissions and branches",
+        "FFS curriculum Montessori to College level",
+        "AI Robotics and STEAM education Pakistan"
+      ]
+    },
+    {
+      "identifier": "urn:air:futurefoundationschool:directory:complete-catalog",
+      "displayName": "Future Foundation School Complete Directory",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "url": "https://futurefoundationschool.edu.pk/llms-full.txt",
+      "representativeQueries": [
+        "Future Foundation School campus locations and contacts",
+        "Apply for school admission online in Pakistan",
+        "Future Foundation School leadership and principal message"
+      ]
+    }
+  ]
+}

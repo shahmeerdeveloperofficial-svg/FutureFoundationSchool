@@ -3,7 +3,7 @@ import { Layout } from "../layout/Index";
 import { HeroSection } from "../Components/Curriculum/Quran/Hero/Index";
 import { AboutSection } from "../Components/Curriculum/Quran/About/Index";
 import { FaWhatsappSquare } from "react-icons/fa";
-import Scroll from "../assets/images/scroll.png";
+import Scroll from "../assets/images/scroll.webp";
 
 export const Quran = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -71,7 +71,7 @@ export const Quran = () => {
             (e.currentTarget.style.transform = "translateY(0)")
           }
         >
-          <img src={Scroll} alt="" />
+          <img src={Scroll} alt="" width="40" height="40" aria-hidden="true" loading="lazy" decoding="async"/>
         </span>
       )}
     </Layout>

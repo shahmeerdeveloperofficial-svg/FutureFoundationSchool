@@ -1,5 +1,3 @@
-import React from "react";
-
 const navbarlinks = [
   {
     label: "Explore",
@@ -26,7 +24,9 @@ const navbarlinks = [
     label: "Admission",
     menuItems: [
       { label: "Admission Process", link: "/admission-process" },
+      { label: "Online Admission", link: "/admissionnow" },
       { label: "Dress Code", link: "/disipline+code-of-dress" },
+      { label: "Staff Careers (Apply)", link: "/careers" },
     ],
   },
   {
@@ -39,11 +39,15 @@ const navbarlinks = [
   },
   {
     label: "Digital Education",
-    link: "/lms"
+    link: "/lms",
   },
   {
     label: "Facilities",
-    link: "/facilities"
+    link: "/facilities",
+  },
+  {
+    label: "Careers",
+    link: "/careers",
   },
   {
     label: "School Network",

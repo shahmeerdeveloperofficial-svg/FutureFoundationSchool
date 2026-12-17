@@ -1,7 +1,7 @@
 @import url('../../../../App.css');
 
 .hero_admissionProcess_bg {
-    background-image: url("../../../../assets/images/banners/admission_hero.jpg");
+    background-image: url("../../../../assets/images/banners/admission_hero.webp");
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;

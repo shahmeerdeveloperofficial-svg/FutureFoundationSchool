@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { FaTimes } from "react-icons/fa";
 import "./AdmissionPopup.css";
-import AdmissionPoster from "../../assets/images/admission_popup_poster.jpg";
+import AdmissionPoster from "../../assets/images/admission_popup_poster.webp";
 
 const STORAGE_KEY = "ffs-admission-popup-dismissed";
 

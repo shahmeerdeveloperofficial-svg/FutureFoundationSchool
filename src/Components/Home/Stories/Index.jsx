@@ -1,12 +1,12 @@
 import React from "react";
 import { Link } from "react-router";
 import "./Stories.css";
-import TeacherLeftDoc from "../../../assets/images/doc/teacher-left.png";
-import TeacherRightDoc from "../../../assets/images/doc/teacher-right.png";
-import Pro2 from "../../../assets/images/pro 2.png";
-import Test_Person from "../../../assets/images/parents_person.png";
-import Test_Person2 from "../../../assets/images/parent_person2.png";
-import Test_Person3 from "../../../assets/images/parent_person3.png";
+import TeacherLeftDoc from "../../../assets/images/doc/teacher-left.webp";
+import TeacherRightDoc from "../../../assets/images/doc/teacher-right.webp";
+import Pro2 from "../../../assets/images/pro_2.webp";
+import Test_Person from "../../../assets/images/parents_person.webp";
+import Test_Person2 from "../../../assets/images/parent_person2.webp";
+import Test_Person3 from "../../../assets/images/parent_person3.webp";
 
 const stories = [
   {
@@ -89,7 +89,7 @@ export const StoriesSection = () => {
           {stories.map((story, index) => (
             <div key={index} className="iskl_story_card">
               <div className="iskl_story_img_wrap">
-                <img src={story.image} alt={story.name} className="iskl_story_img" />
+                <img src={story.image} alt={story.name} width="400" height="300" className="iskl_story_img" loading="lazy" decoding="async" />
                 <span className="iskl_story_badge">{story.badge}</span>
               </div>
               <div className="iskl_story_body">

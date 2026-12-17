@@ -1,15 +1,13 @@
 import React from "react";
 import "./About.css";
-import AOS from "aos";
-import "aos/dist/aos.css";
 
 export const ContactSection = () => {
   return (
     <div className="contact-wrapper container-fluid p-0 mt-5">
       <div className="contact-container">
         <div className="contact-info">
-          <h3 className="contact-title">Head Office</h3>
-          <h2 className="office-name">FFS Schools</h2>
+          <h2 className="contact-title">Head Office Location &amp; Campus Map</h2>
+          <h3 className="office-name">FFS Schools</h3>
           <p className="office-address">
             Baraf Khana Chowk Misrial Road Rwp
           </p>

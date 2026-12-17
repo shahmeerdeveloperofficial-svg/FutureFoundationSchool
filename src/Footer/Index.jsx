@@ -1,6 +1,6 @@
 import React from "react";
 import "./Footer.css";
-import Logo from "../assets/images/logo.png";
+import Logo from "../assets/images/logo.webp";
 import { IoLocationOutline, IoGlobeOutline } from "react-icons/io5";
 import { MdOutlinePhone, MdOutlineEmail } from "react-icons/md";
 import { FaFacebookF, FaInstagram, FaWhatsapp, FaYoutube, FaTiktok } from "react-icons/fa";
@@ -26,7 +26,7 @@ export const Footer = () => {
           {/* Col 1: Brand Info & Mission */}
           <div className="col-lg-4 col-md-12 footer_brand_col">
             <div className="footer_brand_header">
-              <img src={Logo} alt="Future Foundation School Logo" className="footer_logo" />
+              <img src={Logo} alt="Future Foundation School Logo" width="320" height="320" className="footer_logo" loading="lazy" decoding="async" />
               <div className="footer_brand_titles">
                 <span className="footer_brand_title">FUTURE FOUNDATION</span>
                 <span className="footer_brand_subtitle">SCHOOL &amp; COLLEGE</span>
@@ -101,6 +101,12 @@ export const Footer = () => {
               </li>
               <li>
                 <a href="/admission-process" className="footer_link">Admissions</a>
+              </li>
+              <li>
+                <a href="/careers" className="footer_link">Staff Careers (Apply)</a>
+              </li>
+              <li>
+                <a href="/videos/our-school" className="footer_link">Campus Video Tour</a>
               </li>
               <li>
                 <a href="/contact-us" className="footer_link">Contact Us</a>

@@ -2,16 +2,8 @@ import React, { useEffect } from "react";
 import "./About.css";
 import AdmProcessLeft from "../../../../assets/images/admission/adm_process_left.svg";
 import AdmProcessRight from "../../../../assets/images/admission/adm_process_right.svg";
-import AOS from "aos";
-import "aos/dist/aos.css";
 
 export const AboutSection = () => {
-  useEffect(() => {
-    AOS.init({
-      offset: 300,
-      duration: 1000,
-    });
-  }, []);
 
   return (
     <div className="container-fluid py-5 bg-admissionpro-color">
@@ -19,11 +11,11 @@ export const AboutSection = () => {
         <div className="row align-items-center justify-content-center">
           <div className="col-lg-3 col-md-4 d-none d-md-flex justify-content-center" data-aos="fade-right">
             <div className="admissionpro-img-wrapper">
-              <img src={AdmProcessLeft} alt="Admission Process & Enrollment" className="admissionpro-side-img img-fluid" />
+              <img src={AdmProcessLeft} alt="Admission Process & Enrollment" className="admissionpro-side-img img-fluid"  width="500" height="500" loading="lazy" decoding="async"/>
             </div>
           </div>
           <div className="col-lg-6 col-md-8 d-flex flex-column align-items-center text-center px-lg-4" data-aos="fade-up">
-            <h1 className="admissionpro-about-title">Admission Process</h1>
+            <h2 className="admissionpro-about-title">Step-by-Step Enrollment Guide &amp; Registration Process</h2>
             <div className="admissionpro-title-line"></div>
             <p className="admissionpro-about-desp">
               The admission process at Future Foundation Schools is designed to be simple, transparent, and welcoming. We believe that personal interaction between parents or authorized guardians, the prospective student, and our school representatives carries far greater value than any conventional entrance exam.
@@ -59,7 +51,7 @@ export const AboutSection = () => {
           </div>
           <div className="col-lg-3 col-md-4 d-none d-lg-flex justify-content-center" data-aos="fade-left">
             <div className="admissionpro-img-wrapper">
-              <img src={AdmProcessRight} alt="Student Assessment & Readiness" className="admissionpro-side-img img-fluid" />
+              <img src={AdmProcessRight} alt="Student Assessment & Readiness" className="admissionpro-side-img img-fluid"  width="500" height="500" loading="lazy" decoding="async"/>
             </div>
           </div>
         </div>

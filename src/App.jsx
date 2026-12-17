@@ -1,8 +1,10 @@
 import { useEffect, lazy, Suspense } from "react";
-import { Routes, Route } from "react-router";
+import { Routes, Route, useLocation } from "react-router";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import { Home } from "./Pages/Home";
+import { structuredDataMap } from "./structuredDataMap";
+import { seoMap } from "./seoMap";
 import "./App.css";
 
 // Lazy load non-home subpages to optimize initial mobile loading performance
@@ -29,18 +31,53 @@ const ContactUs = lazy(() => import("./Pages/ContactUs.jsx").then(m => ({ defaul
 const Franchiseoffer = lazy(() => import("./Pages/Franchiseoffer.jsx").then(m => ({ default: m.Franchiseoffer })));
 const OurCampuses = lazy(() => import("./Pages/OurCampuses.jsx").then(m => ({ default: m.OurCampuses })));
 const FranchiseModel = lazy(() => import("./Pages/FranchiseModel.jsx").then(m => ({ default: m.FranchiseModel })));
+const VideoWatch = lazy(() => import("./Pages/VideoWatch.jsx").then(m => ({ default: m.VideoWatch })));
+const Careers = lazy(() => import("./Pages/Careers.jsx").then(m => ({ default: m.Careers })));
 
 function App() {
+  const location = useLocation();
+
   useEffect(() => {
     try {
       AOS.init({
         offset: 20,
         duration: 600,
         once: true,
-        disable: false,
+        disable: "mobile",
+        throttleDelay: 99,
+        debounceDelay: 50,
       });
     } catch {}
   }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const pathname = location.pathname || "/";
+    const seo = seoMap[pathname] || seoMap["/"];
+    if (seo) {
+      document.title = seo.title;
+      const metaTitle = document.querySelector('meta[name="title"]');
+      if (metaTitle) metaTitle.setAttribute("content", seo.title);
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute("content", seo.description);
+      const canonical = document.querySelector('link[rel="canonical"]');
+      if (canonical) canonical.setAttribute("href", `https://futurefoundationschool.edu.pk${pathname === "/" ? "/" : pathname}`);
+      try {
+        AOS.refresh();
+      } catch {}
+    }
+
+    const schema = structuredDataMap[pathname] || structuredDataMap["/"];
+    if (schema) {
+      let scriptTag = document.querySelector('script[type="application/ld+json"]');
+      if (!scriptTag) {
+        scriptTag = document.createElement("script");
+        scriptTag.type = "application/ld+json";
+        document.head.appendChild(scriptTag);
+      }
+      scriptTag.textContent = JSON.stringify(schema, null, 2);
+    }
+  }, [location.pathname]);
 
   return (
     <Suspense fallback={<div style={{ minHeight: "60vh", background: "#061D52" }} />}>
@@ -70,6 +107,8 @@ function App() {
         <Route path="/franchise-offer" element={<Franchiseoffer />} />
         <Route path="/franchise-model" element={<FranchiseModel />} />
         <Route path="/our-campuses" element={<OurCampuses />} />
+        <Route path="/videos/our-school" element={<VideoWatch />} />
+        <Route path="/careers" element={<Careers />} />
         <Route path="*" element={<Home />} />
       </Routes>
     </Suspense>

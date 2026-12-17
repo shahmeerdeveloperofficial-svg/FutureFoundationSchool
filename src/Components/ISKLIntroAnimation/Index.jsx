@@ -1,10 +1,10 @@
 import { useState, useEffect, useRef } from "react";
 import "./ISKLIntroAnimation.css";
-import Logo from "../../assets/images/logo.png";
+import Logo from "../../assets/images/logo.webp";
 import DreamVideo from "../../assets/video/DREAM.mp4";
-import HeroImg1 from "../../assets/images/hero_one.png";
-import HeroImg2 from "../../assets/images/hero_two.png";
-import OutdoorImg from "../../assets/images/doc/outdoor-trips.png";
+import HeroImg1 from "../../assets/images/hero_one.webp";
+import HeroImg2 from "../../assets/images/hero_two.webp";
+import OutdoorImg from "../../assets/images/doc/outdoor-trips.webp";
 import { FaPause, FaPlay } from "react-icons/fa";
 
 export const ISKLIntroAnimation = () => {
@@ -76,6 +76,8 @@ export const ISKLIntroAnimation = () => {
           <img
             src={Logo}
             alt="Future Foundational School Logo"
+            width="320"
+            height="320"
             className="iskl_intro_logo"
           />
         </div>
@@ -101,6 +103,8 @@ export const ISKLIntroAnimation = () => {
               <img
                 src={HeroImg2}
                 alt="FFS Students Learning"
+                width="300"
+                height="150"
                 className="iskl_pill_img"
               />
             </div>
@@ -112,6 +116,8 @@ export const ISKLIntroAnimation = () => {
               <img
                 src={OutdoorImg}
                 alt="FFS Campus Innovation"
+                width="300"
+                height="150"
                 className="iskl_pill_img"
               />
             </div>

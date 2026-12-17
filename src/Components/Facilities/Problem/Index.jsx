@@ -1,17 +1,9 @@
 import React, { useEffect } from "react";
 import "./Problem.css";
-import Rainbow from "../../../assets/images/facilities/rainbow.png";
-import Testing from "../../../assets/images/facilities/testing.png";
-import AOS from "aos";
-import "aos/dist/aos.css";
+import Rainbow from "../../../assets/images/facilities/rainbow.webp";
+import Testing from "../../../assets/images/facilities/testing.webp";
 
 export const ProblemSection = () => {
-  useEffect(() => {
-    AOS.init({
-      offset: 300,
-      duration: 1000,
-    });
-  }, []);
 
   return (
     <div className="container-fluid p-0 mt-5">
@@ -26,11 +18,11 @@ export const ProblemSection = () => {
             apply knowledge with confidence and teamwork.
           </p>
         </div>
-        <img src={Rainbow} alt="" className="fac-pro-raibow-img" />
-        <img src={Testing} alt="" className="fac-pro-testing-img" />
+        <img src={Rainbow} alt="" width="358" height="184" className="fac-pro-raibow-img" aria-hidden="true" loading="lazy" decoding="async" />
+        <img src={Testing} alt="" width="482" height="644" className="fac-pro-testing-img" aria-hidden="true" loading="lazy" decoding="async" />
         <div className="row">
           <div className="col-lg-4">
-            <img src="" alt="" />
+
           </div>
         </div>
       </div>

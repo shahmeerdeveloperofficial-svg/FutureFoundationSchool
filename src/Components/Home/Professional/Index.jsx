@@ -1,15 +1,13 @@
 import React, { useState, useRef, useEffect } from "react";
 import "./Professional.css";
-import AOS from "aos";
-import "aos/dist/aos.css";
 import Slider from "react-slick";
 import { smartactivity, counterData } from "../../../Data/pro";
-import Controllerleft from "../../../assets/images/slider_controller_left.png";
-import Controllerright from "../../../assets/images/slider_controller_right.png";
-import Rainbow from "../../../assets/images/pro_rainbow.png";
-import Butterfly from "../../../assets/images/pro_buterfly.png";
-import Alpha from "../../../assets/images/alpha-overlay-image.png";
-import Rounded from "../../../assets/images/rounded.png";
+import Controllerleft from "../../../assets/images/slider_controller_left.webp";
+import Controllerright from "../../../assets/images/slider_controller_right.webp";
+import Rainbow from "../../../assets/images/pro_rainbow.webp";
+import Butterfly from "../../../assets/images/pro_buterfly.webp";
+import Alpha from "../../../assets/images/alpha-overlay-image.webp";
+import Rounded from "../../../assets/images/rounded.webp";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import {
@@ -23,13 +21,6 @@ import {
 export const ProfessionalSection = () => {
   const isStaticRender = typeof window === "undefined";
 
-  useEffect(() => {
-    AOS.init({
-      offset: 300,
-      duration: 1000,
-    });
-  }, []);
-
   // Custom Previous Arrow
   const PrevArrow = ({ onClick }) => (
     <button
@@ -41,6 +32,8 @@ export const ProfessionalSection = () => {
       <img
         src={Controllerleft}
         alt=""
+        width="56"
+        height="56"
         aria-hidden="true"
       />
     </button>
@@ -57,6 +50,8 @@ export const ProfessionalSection = () => {
       <img
         src={Controllerright}
         alt=""
+        width="56"
+        height="56"
         aria-hidden="true"
       />
     </button>
@@ -131,24 +126,31 @@ export const ProfessionalSection = () => {
           </div>
           <div className="d-flex justify-content-center" data-aos="fade-up">
             <p className="professional_desp">
-              At Future Foundation School, we believe that education should be active, immersive, and vibrant. Our Smart Activities program seamlessly integrates state-of-the-art technology, physical development, and experiential learning, encouraging students to think critically, collaborate deeply, and explore their passions beyond standard textbooks.
+              Learning should be active, engaging, and joyful. Our Smart Activities program connects modern technology, sports, and creative projects. Students learn to think for themselves, work in teams, and explore their interests beyond the classroom.
             </p>
           </div>
         </div>
         <div className="row row_div">
           <img
             src={Rainbow}
-            alt=""
+            alt="Creative academic activities illustration"
+            width="210"
+            height="219"
             className="rainbow_img"
             data-aos="fade-right"
-            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
           />
           <img
             src={Butterfly}
             alt=""
+            width="128"
+            height="128"
             className="buterfly_img"
             data-aos="fade-left"
             aria-hidden="true"
+            loading="lazy"
+            decoding="async"
           />
           {isStaticRender ? (
             smartactivity.slice(0, 6).map((item, index) => (
@@ -158,8 +160,8 @@ export const ProfessionalSection = () => {
                 data-aos="fade-up"
               >
                 <div className="d-flex justify-content-center position-relative pro_height">
-                  <img src={item.imageone} alt="" className="pro_img_one" loading="lazy" decoding="async" aria-hidden="true" />
-                  <img src={item.image} alt="" className="pro_img" loading="lazy" decoding="async" aria-hidden="true" />
+                  <img src={item.imageone} alt="" width="200" height="200" className="pro_img_one" loading="lazy" decoding="async" aria-hidden="true" />
+                  <img src={item.image} alt={`${item.name} activity icon`} width="240" height="240" className="pro_img" loading="lazy" decoding="async" />
                 </div>
                 <h3 className="mt-4 text-center pro_name">{item.name}</h3>
                 <p className="text-center">{item.description}</p>
@@ -170,8 +172,8 @@ export const ProfessionalSection = () => {
               {smartactivity.map((item, index) => (
                 <div key={index} className="col-lg-4" data-aos="fade-up">
                   <div className="d-flex justify-content-center position-relative pro_height">
-                    <img src={item.imageone} alt="" className="pro_img_one" loading="lazy" decoding="async" aria-hidden="true" />
-                    <img src={item.image} alt="" className="pro_img" loading="lazy" decoding="async" aria-hidden="true" />
+                    <img src={item.imageone} alt="" width="200" height="200" className="pro_img_one" loading="lazy" decoding="async" aria-hidden="true" />
+                    <img src={item.image} alt={`${item.name} activity icon`} width="240" height="240" className="pro_img" loading="lazy" decoding="async" />
                   </div>
                   <h3 className="mt-4 text-center pro_name">{item.name}</h3>
                   <p className="text-center">{item.description}</p>
@@ -183,13 +185,13 @@ export const ProfessionalSection = () => {
       </div>
       <div className="container-fluid p-0 mt-5 overflow-hidden">
         <div className="student_color p-0" data-aos="fade-up">
-          <img src={Alpha} alt="" className="alpha" loading="lazy" decoding="async" aria-hidden="true" />
+          <img src={Alpha} alt="" width="1200" height="185" className="alpha" loading="lazy" decoding="async" aria-hidden="true" />
           <div className="row counter_div m-0 justify-content-center">
             {counterData.map((item) => (
               <div key={item.id} className="col-6 col-md-3 p-2 d-flex flex-column gap-2 text-center">
                 <div className="counter_icon_wrapper position-relative d-flex justify-content-center align-items-center mb-1">
-                  <img src={Rounded} alt="" className="rounded_img" loading="lazy" decoding="async" aria-hidden="true" />
-                  <img src={item.img} alt="" className="one_img" loading="lazy" decoding="async" aria-hidden="true" />
+                  <img src={Rounded} alt="" width="100" height="100" className="rounded_img" loading="lazy" decoding="async" aria-hidden="true" />
+                  <img src={item.img} alt="" width="60" height="60" className="one_img" loading="lazy" decoding="async" aria-hidden="true" />
                 </div>
                 <motion.p
                   className="wdt-content-counter text-center"

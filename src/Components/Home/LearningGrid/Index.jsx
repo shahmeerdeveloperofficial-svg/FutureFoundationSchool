@@ -2,11 +2,11 @@ import React from "react";
 import { Link } from "react-router";
 import "./LearningGrid.css";
 import { MdArrowForward } from "react-icons/md";
-import HeroBg1 from "../../../assets/images/hero_one.png";
-import HeroBg2 from "../../../assets/images/hero_two.png";
-import HomeworkImg from "../../../assets/images/homework.png";
-import GraduationImg from "../../../assets/images/graduation.png";
-import HistoryImg from "../../../assets/images/history-book.png";
+import HeroBg1 from "../../../assets/images/hero_one.webp";
+import HeroBg2 from "../../../assets/images/hero_two.webp";
+import HomeworkImg from "../../../assets/images/homework.webp";
+import GraduationImg from "../../../assets/images/graduation.webp";
+import HistoryImg from "../../../assets/images/history-book.webp";
 
 const learningCards = [
   {

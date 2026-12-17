@@ -1,16 +1,8 @@
 import React, { useEffect } from "react";
 import "./Hero.css";
-import heroBg from "../../../../assets/images/doc/outdoor-trips.png";
-import AOS from "aos";
-import "aos/dist/aos.css";
+import heroBg from "../../../../assets/images/doc/outdoor-trips.webp";
 
 export const HeroSection = () => {
-  useEffect(() => {
-    AOS.init({
-      offset: 300,
-      duration: 1000,
-    });
-  }, []);
 
   return (
     <div className="container-fluid p-0 position-relative overflow-hidden">
@@ -20,7 +12,7 @@ export const HeroSection = () => {
       >
         <div className="lms_overlay"></div>
         <div className="lms_hero_content">
-          <h1 className="lms_hero_title">Outdoor Educational Trips</h1>
+          <h1 className="lms_hero_title">Outdoor Educational Trips &amp; Experiential Field Learning</h1>
           <p className="lms_heo_desp">
             Home
             <span className="lms-hero-breadcrumb-icon">&#9660;</span> Holistic Development

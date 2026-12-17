@@ -2,16 +2,8 @@ import React, { useEffect } from "react";
 import "./About.css";
 import SilentFeaturesLeft from "../../../../assets/images/curiculum/silent_features_left.svg";
 import SilentFeaturesRight from "../../../../assets/images/curiculum/silent_features_right.svg";
-import AOS from "aos";
-import "aos/dist/aos.css";
 
 export const AboutSection = () => {
-  useEffect(() => {
-    AOS.init({
-      offset: 300,
-      duration: 1000,
-    });
-  }, []);
 
   return (
     <div className="container-fluid py-5 bg-admissionpro-color">
@@ -19,11 +11,11 @@ export const AboutSection = () => {
         <div className="row align-items-center justify-content-center">
           <div className="col-lg-3 col-md-4 d-none d-md-flex justify-content-center" data-aos="fade-right">
             <div className="silentfeat-img-wrapper">
-              <img src={SilentFeaturesLeft} alt="Language & Calligraphy Mastery" className="silentfeat-side-img img-fluid" />
+              <img src={SilentFeaturesLeft} alt="Language & Calligraphy Mastery" className="silentfeat-side-img img-fluid"  width="500" height="500" loading="lazy" decoding="async"/>
             </div>
           </div>
           <div className="col-lg-6 col-md-8 d-flex flex-column align-items-center text-center px-lg-4" data-aos="fade-up">
-            <h1 className="silentfeat-about-title">Silent Features of FFS</h1>
+            <h2 className="silentfeat-about-title">Salient Features &amp; Academic Advantages of FFS</h2>
             <div className="silentfeat-title-line"></div>
             <p className="silentfeat-about-desp">
               Future Foundation School's silent features include a Spoken English Program, Cursive Writing Mastery, Khat-e-Nastaleeq, Professional Development of Staff, Staff Recreational Trips, and Educational & Recreational Student Trips.
@@ -39,7 +31,7 @@ export const AboutSection = () => {
           </div>
           <div className="col-lg-3 col-md-4 d-none d-lg-flex justify-content-center" data-aos="fade-left">
             <div className="silentfeat-img-wrapper">
-              <img src={SilentFeaturesRight} alt="Faculty Development & Leadership" className="silentfeat-side-img img-fluid" />
+              <img src={SilentFeaturesRight} alt="Faculty Development & Leadership" className="silentfeat-side-img img-fluid"  width="500" height="500" loading="lazy" decoding="async"/>
             </div>
           </div>
         </div>

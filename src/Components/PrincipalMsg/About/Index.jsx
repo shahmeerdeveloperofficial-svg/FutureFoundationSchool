@@ -1,32 +1,24 @@
 import React, { useEffect } from "react";
 import "../../MessagePage/MessagePage.css";
-import DirectorImg from "../../../assets/images/director2.png";
-import MessagePlanet from "../../../assets/images/facilities/about.png";
-import MessagePencil from "../../../assets/images/facilities/about-one.png";
-import MessageAbacus from "../../../assets/images/facilities/about-two.png";
+import DirectorImg from "../../../assets/images/director2.webp";
+import MessagePlanet from "../../../assets/images/facilities/about.webp";
+import MessagePencil from "../../../assets/images/facilities/about-one.webp";
+import MessageAbacus from "../../../assets/images/facilities/about-two.webp";
 import { FaQuoteLeft } from "react-icons/fa";
 
-import AOS from "aos";
-import "aos/dist/aos.css";
 
 export const AboutSection = () => {
-  useEffect(() => {
-    AOS.init({
-      offset: 150,
-      duration: 900,
-    });
-  }, []);
 
   return (
     <div className="container-fluid p-0 message-page">
       <div className="message-decor message-decor--planet">
-        <img src={MessagePlanet} alt="" aria-hidden="true" />
+        <img src={MessagePlanet} alt="" width="60" height="60" aria-hidden="true" loading="lazy" decoding="async" />
       </div>
       <div className="message-decor message-decor--abacus">
-        <img src={MessageAbacus} alt="" aria-hidden="true" />
+        <img src={MessageAbacus} alt="" width="60" height="60" aria-hidden="true" loading="lazy" decoding="async" />
       </div>
       <div className="message-decor message-decor--pencil">
-        <img src={MessagePencil} alt="" aria-hidden="true" />
+        <img src={MessagePencil} alt="" width="60" height="60" aria-hidden="true" loading="lazy" decoding="async" />
       </div>
 
       <div className="container message-page__inner px-3 px-sm-4">
@@ -40,7 +32,11 @@ export const AboutSection = () => {
                   <img
                     src={DirectorImg}
                     alt="Mrs. Saima Waqas - Director"
+                    width="337"
+                    height="337"
                     className="message-portrait-img"
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
               </div>
@@ -54,7 +50,7 @@ export const AboutSection = () => {
               <div className="message-quote-icon">
                 <FaQuoteLeft />
               </div>
-              <h2 className="message-lead-title">Director&apos;s Message</h2>
+              <h2 className="message-lead-title">Fostering Academic Distinction &amp; Student Integrity</h2>
               <p className="message-lead-subtitle">
                 Empowering Future Leaders &amp; Inspiring Excellence!
               </p>

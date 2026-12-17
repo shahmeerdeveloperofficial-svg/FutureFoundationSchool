@@ -1,0 +1,270 @@
+# Future Foundation School & College - Apache Server Configuration
+DirectoryIndex index.html
+
+<IfModule mod_dir.c>
+  # Prevent Apache from automatically adding trailing slashes to directory paths
+  # This allows custom 301 redirection of trailing-slash URLs to preferred non-trailing slash canonicals
+  DirectorySlash Off
+</IfModule>
+
+# Custom error message for 410 Gone responses
+ErrorDocument 410 "410 Gone - This resource has been permanently removed."
+
+# ----------------------------------------------------------------------
+# 1. URL Canonicalization, Legacy Redirects & Routing
+# ----------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Redirect HTTP to HTTPS (including reverse proxies like Cloudflare/Hostinger CDN)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # ----------------------------------------------------------------------
+  # 1.1 GSC Resolution: 410 Gone for Obsolete Endpoints with No Replacement
+  # ----------------------------------------------------------------------
+  # GSC URL 2: /v2/staff/soft (Obsolete internal staff portal endpoint)
+  RewriteRule ^v2/staff/soft/?$ - [G,L]
+
+  # ----------------------------------------------------------------------
+  # 1.2 GSC Resolution: 301 Permanent Redirects for Duplicate / Legacy URLs
+  # ----------------------------------------------------------------------
+  # GSC URL 3: Canonicalize /index.html -> /
+  RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /index\.html\ HTTP/ [NC]
+  RewriteRule ^index\.html$ https://%{HTTP_HOST}/ [R=301,L]
+
+  # GSC URL 1 & Admissions Cleanup: Canonicalize /admissionnow/ and /admissionnow.html -> /admissionnow
+  RewriteRule ^admissionnow/+$ https://%{HTTP_HOST}/admissionnow [R=301,L]
+  RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /admissionnow\.html\ HTTP/ [NC]
+  RewriteRule ^admissionnow\.html$ https://%{HTTP_HOST}/admissionnow [R=301,L]
+
+  # GSC URL 8: Malformed, Misspelled & Encoded Variants -> /disipline+code-of-dress
+  # Handles 'displine' (missing 'i'), 'discipline' (English spelling), 'disipline' (route spelling),
+  # with '+', '%2B', '%2b', or '-', with or without trailing slash
+  RewriteRule ^displine(\+|-|%2b|%2B)code-of-dress/*$ https://%{HTTP_HOST}/disipline+code-of-dress [R=301,L,NC,NE]
+  RewriteRule ^discipline(\+|-|%2b|%2B)code-of-dress/*$ https://%{HTTP_HOST}/disipline+code-of-dress [R=301,L,NC,NE]
+  RewriteRule ^disipline(-|%2b|%2B)code-of-dress/*$ https://%{HTTP_HOST}/disipline+code-of-dress [R=301,L,NC,NE]
+  RewriteRule ^disipline\+code-of-dress/+$ https://%{HTTP_HOST}/disipline+code-of-dress [R=301,L,NC,NE]
+
+  # Raw %{THE_REQUEST} fallback for %2B or %2b encoded Discipline variants
+  RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /+(displine|disipline|discipline)(%2[bB]|\+|-|%20)code-of-dress/*(\?|\ HTTP/) [NC]
+  RewriteCond %{REQUEST_URI} !^/disipline\+code-of-dress$ [NC]
+  RewriteRule ^.*$ https://%{HTTP_HOST}/disipline+code-of-dress [R=301,L,NE]
+
+  # GSC URL 4: Legacy PHP contact page -> /contact-us
+  RewriteRule ^welcome/page/contactus\.php$ https://%{HTTP_HOST}/contact-us [R=301,L,NC]
+
+  # GSC URL 5: Legacy HTML Montessori page -> /montessori-wing
+  RewriteRule ^welcome/page/montessoriwing\.html$ https://%{HTTP_HOST}/montessori-wing [R=301,L,NC]
+
+  # GSC URL 6: Legacy HTML admissions page -> /admissionnow
+  RewriteRule ^welcome/page/admissionnow\.html$ https://%{HTTP_HOST}/admissionnow [R=301,L,NC]
+
+  # GSC 5xx Issue: Legacy HTML campuses page -> /our-campuses
+  RewriteRule ^welcome/page/ourcampuses\.html$ https://%{HTTP_HOST}/our-campuses [R=301,L,NC]
+
+  # GSC URL 7: Legacy PHP research page -> /steam (Curriculum Innovation & Research)
+  RewriteRule ^welcome/page/research\.php$ https://%{HTTP_HOST}/steam [R=301,L,NC]
+
+  # GSC URL 8: Legacy PHP teaching page -> /philosophy (Teaching Methodology & Philosophy)
+  RewriteRule ^welcome/page/teaching\.php$ https://%{HTTP_HOST}/philosophy [R=301,L,NC]
+
+  # Video Audit: Legacy PHP Pages to Modern Equivalents
+  RewriteRule ^welcome/page/personality\.php$ https://%{HTTP_HOST}/personality-development [R=301,L,NC]
+  RewriteRule ^welcome/page/admissionprocess\.php$ https://%{HTTP_HOST}/admission-process [R=301,L,NC]
+  RewriteRule ^welcome/page/career\.php$ https://%{HTTP_HOST}/facilities [R=301,L,NC]
+  RewriteRule ^welcome/page/chairman\.php$ https://%{HTTP_HOST}/chairman-message [R=301,L,NC]
+  RewriteRule ^welcome/page/digitaleducation\.php$ https://%{HTTP_HOST}/digital-education [R=301,L,NC]
+  RewriteRule ^welcome/page/schoolhome\.php$ https://%{HTTP_HOST}/ [R=301,L,NC]
+
+  # Video Audit: Legacy Video Asset Consolidation
+  RewriteRule ^assets/themes/default/assets/media/DREAM-CNumZBha\.mp4$ https://%{HTTP_HOST}/website-assets/DREAM-CNumZBha.mp4 [R=301,L,NC]
+
+  # GSC Duplicate Issue: Legacy outdoor education -> /outdoor-educational-trips
+  RewriteRule ^welcome/page/outdooreducation\.php$ https://%{HTTP_HOST}/outdoor-educational-trips [R=301,L,NC]
+
+  # GSC Duplicate Issue: Legacy history of school -> /chairman-message
+  RewriteRule ^welcome/page/historyofschool\.php$ https://%{HTTP_HOST}/chairman-message [R=301,L,NC]
+
+  # GSC Duplicate Issue: Legacy discipline AI & robotics -> /ai-robotics
+  RewriteRule ^page/discipline/airobotics\.html$ https://%{HTTP_HOST}/ai-robotics [R=301,L,NC]
+
+  # GSC Duplicate Issue: Legacy discipline our campuses -> /our-campuses
+  RewriteRule ^page/discipline/ourcampuses\.html$ https://%{HTTP_HOST}/our-campuses [R=301,L,NC]
+
+  # GSC Duplicate Issue: Legacy discipline franchise model -> /franchise-model
+  RewriteRule ^page/discipline/franchisemodel\.html$ https://%{HTTP_HOST}/franchise-model [R=301,L,NC]
+
+  # Catch-all for legacy /page/discipline/ directory -> /disipline+code-of-dress
+  RewriteRule ^page/discipline/?$ https://%{HTTP_HOST}/disipline+code-of-dress [R=301,L,NC]
+
+  # Catch-all for legacy /welcome/page directory -> homepage
+  RewriteRule ^welcome/page/?$ https://%{HTTP_HOST}/ [R=301,L,NC]
+
+  # ----------------------------------------------------------------------
+  # GSC Resolution: 301 Permanent Redirects for Crawled - Currently Not Indexed
+  # ----------------------------------------------------------------------
+  # 1. Legacy winning.php -> /franchise-offer (Salient Features & Academic Advantages)
+  RewriteRule ^welcome/page/winning\.php$ https://%{HTTP_HOST}/franchise-offer [R=301,L,NC]
+
+  # 2. Legacy personalitydevelopment.html -> /personality-development
+  RewriteRule ^page/discipline/personalitydevelopment\.html$ https://%{HTTP_HOST}/personality-development [R=301,L,NC]
+
+  # 3. Legacy quran.php -> /quran-o-seerat
+  RewriteRule ^welcome/page/quran\.php$ https://%{HTTP_HOST}/quran-o-seerat [R=301,L,NC]
+
+  # 4. Legacy competency.php -> /competency-based-education
+  RewriteRule ^welcome/page/competency\.php$ https://%{HTTP_HOST}/competency-based-education [R=301,L,NC]
+
+  # 5. Legacy character.php -> /character-building
+  RewriteRule ^welcome/page/character\.php$ https://%{HTTP_HOST}/character-building [R=301,L,NC]
+
+  # 6. Legacy discipline steam.html -> /steam
+  RewriteRule ^page/discipline/steam\.html$ https://%{HTTP_HOST}/steam [R=301,L,NC]
+
+  # 7. Legacy welcome/page airobotics.html -> /ai-robotics
+  RewriteRule ^welcome/page/airobotics\.html$ https://%{HTTP_HOST}/ai-robotics [R=301,L,NC]
+
+  # ----------------------------------------------------------------------
+  # GSC Resolution: 301 Permanent Redirects for Not Found (404) Reported URLs
+  # ----------------------------------------------------------------------
+  # 404 URL 1: /physicaldevelopment.html -> /physical-development
+  RewriteRule ^physicaldevelopment\.html$ https://%{HTTP_HOST}/physical-development [R=301,L,NC]
+
+  # 404 URL 2: /welcome/index/philosophy.html -> /philosophy
+  RewriteRule ^welcome/index/philosophy\.html$ https://%{HTTP_HOST}/philosophy [R=301,L,NC]
+
+  # 404 URL 3: /welcome/index/outdooreducationaltrips.html -> /outdoor-educational-trips
+  RewriteRule ^welcome/index/outdooreducationaltrips\.html$ https://%{HTTP_HOST}/outdoor-educational-trips [R=301,L,NC]
+
+  # Catch-all for legacy /welcome/index directory -> homepage
+  RewriteRule ^welcome/index/?$ https://%{HTTP_HOST}/ [R=301,L,NC]
+
+  # Catch-all for legacy /welcome directory -> homepage
+  RewriteRule ^welcome/?$ https://%{HTTP_HOST}/ [R=301,L,NC]
+
+  # General Trailing Slash Normalization for Clean Subroutes (e.g. /steam/ -> /steam)
+  # Redirect any GET request ending in slash (except root '/') to non-trailing slash
+  RewriteCond %{REQUEST_METHOD} =GET
+  RewriteCond %{REQUEST_URI} ^/(.+)/+$
+  RewriteRule ^(.+)/+$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+  # Canonicalize direct requests for any .html page to clean URL (excluding index.html which redirects to /)
+  RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /([^.]+)\.html\ HTTP/ [NC]
+  RewriteCond %{REQUEST_URI} !^/index\.html$ [NC]
+  RewriteRule ^([^.]+)\.html$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+  # ----------------------------------------------------------------------
+  # 1.3 Static Route Resolution & Clean URL Rewriting
+  # ----------------------------------------------------------------------
+  # 1. Serve existing physical files directly (CSS, JS, WebP, TTF, SVG, etc.)
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [L]
+
+  # 2. Serve clean route HTML file directly if it exists (e.g. /admissionnow -> admissionnow.html)
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(.*)$ $1.html [L]
+
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.*)$ $1.html [L]
+
+  # 3. Serve directory index.html if it exists (e.g. /admissionnow -> admissionnow/index.html)
+  RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
+  RewriteRule ^(.*)$ $1/index.html [L]
+
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.*)$ $1/index.html [L]
+
+  # 4. Serve existing directories directly
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # 5. SPA Fallback: Route any remaining non-matching request to main index.html
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# ----------------------------------------------------------------------
+# 2. Correct MIME Types & Content-Type Headers
+# ----------------------------------------------------------------------
+<IfModule mod_mime.c>
+  # Modern standard JavaScript MIME type (fixes application/x-javascript)
+  AddType text/javascript .js .mjs
+
+  # Images (guarantees correct Content-Type for all media)
+  AddType image/webp .webp
+  AddType image/png .png
+  AddType image/jpeg .jpg .jpeg
+  AddType image/svg+xml .svg
+  AddType image/x-icon .ico
+
+  # Fonts
+  AddType font/ttf .ttf
+  AddType font/woff .woff
+  AddType font/woff2 .woff2
+  AddType font/otf .otf
+
+  # Media
+  AddType video/mp4 .mp4
+
+  # Documents & Data
+  AddType text/html .html .htm
+  AddType text/css .css
+  AddType application/json .json
+  AddType application/manifest+json .webmanifest
+  AddType text/plain .txt
+  AddType application/xml .xml
+
+  # Default Character Encoding
+  AddDefaultCharset utf-8
+  AddCharset utf-8 .html .css .js .json .xml .txt
+</IfModule>
+
+# Ensure manifest.json is served as application/manifest+json
+<FilesMatch "manifest\.json$">
+  ForceType application/manifest+json
+</FilesMatch>
+
+# ----------------------------------------------------------------------
+# 3. Security Headers
+# ----------------------------------------------------------------------
+<IfModule mod_headers.c>
+  # 3.1 HTTP Strict Transport Security (HSTS)
+  # Instructs browsers to always use HTTPS for 1 year, including subdomains
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+
+  # 3.2 MIME-Type Sniffing Protection
+  # Prevents browsers from interpreting files as something other than declared MIME type
+  Header always set X-Content-Type-Options "nosniff"
+
+  # 3.3 Referrer Policy
+  # Protects privacy while preserving origin for same-origin navigation
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # 3.4 Permissions Policy
+  # Disables access to camera and microphone; permits self for geolocation
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(self)"
+
+  # 3.5 HTML Document Specific Security Headers (CSP & Clickjacking Protection)
+  <FilesMatch "\.(html|htm)$">
+    # Content-Security-Policy
+    # Allows self-hosted scripts, styles, fonts, media, Google Maps iframe, YouTube/Vimeo/Drive video embeds, and WhatsApp links
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: https: blob:; frame-src 'self' https://www.google.com https://maps.google.com https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://drive.google.com; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;"
+
+    # Clickjacking protection fallback for older browsers
+    Header always set X-Frame-Options "SAMEORIGIN"
+  </FilesMatch>
+
+  # Disable aggressive caching on dynamic JSON config files
+  <FilesMatch "(video-config|jobs-config)\.json$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </FilesMatch>
+
+  # 3.6 Static Asset Caching for Immutable Build Assets
+  <FilesMatch "\.(webp|png|jpg|jpeg|svg|gif|ico|ttf|woff|woff2|mp4|css|js)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

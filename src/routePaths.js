@@ -23,4 +23,6 @@ export const routePaths = [
   "/franchise-offer",
   "/franchise-model",
   "/our-campuses",
+  "/videos/our-school",
+  "/careers",
 ];

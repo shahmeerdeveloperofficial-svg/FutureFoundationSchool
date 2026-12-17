@@ -1,17 +1,9 @@
 import React, { useEffect } from "react";
 import "./About.css";
-import CharLeft from "../../../../assets/images/curiculum/char_left.jpg";
-import CharRight from "../../../../assets/images/curiculum/char_right.jpg";
-import AOS from "aos";
-import "aos/dist/aos.css";
+import CharLeft from "../../../../assets/images/curiculum/char_left.webp";
+import CharRight from "../../../../assets/images/curiculum/char_right.webp";
 
 export const AboutSection = () => {
-  useEffect(() => {
-    AOS.init({
-      offset: 300,
-      duration: 1000,
-    });
-  }, []);
 
   return (
     <div className="container-fluid py-5 bg-charb-color">
@@ -19,11 +11,11 @@ export const AboutSection = () => {
         <div className="row align-items-center justify-content-center">
           <div className="col-lg-3 col-md-4 d-none d-md-flex justify-content-center" data-aos="fade-right">
             <div className="charb-img-wrapper">
-              <img src={CharLeft} alt="Character Building - Moral Values" className="charb-side-img img-fluid" />
+              <img src={CharLeft} alt="Character Building - Moral Values" className="charb-side-img img-fluid"  width="500" height="500" loading="lazy" decoding="async"/>
             </div>
           </div>
           <div className="col-lg-6 col-md-8 d-flex flex-column align-items-center text-center px-lg-4" data-aos="fade-up">
-            <h1 className="charb-about-title">Character Building</h1>
+            <h2 className="charb-about-title">Instilling Moral Values, Empathy &amp; Social Responsibility</h2>
             <div className="charb-title-line"></div>
             <p className="charb-about-desp">
               The Holy Prophet Muhammad (PBUH) stated, "Allah does not look at your appearance or your wealth, but He looks at your hearts and your deeds" (Sahih Muslim). The true essence of education extends beyond imparting academic knowledge; it lies in purifying the hearts and minds of individuals, guiding them to lead lives aligned with the will of Allah Almighty. Without sincere intentions (Niyyah), no action holds weight in the sight of the Almighty. While living solely to please oneself or society ultimately leads to failure, true success is found in embracing what pleases Allah and forsaking what He dislikes.
@@ -37,7 +29,7 @@ export const AboutSection = () => {
           </div>
           <div className="col-lg-3 col-md-4 d-none d-lg-flex justify-content-center" data-aos="fade-left">
             <div className="charb-img-wrapper">
-              <img src={CharRight} alt="Character Building - Wisdom & Deeds" className="charb-side-img img-fluid" />
+              <img src={CharRight} alt="Character Building - Wisdom & Deeds" className="charb-side-img img-fluid"  width="500" height="500" loading="lazy" decoding="async"/>
             </div>
           </div>
         </div>

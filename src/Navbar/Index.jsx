@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import "./Navbar.css";
-import Logo from "../assets/images/logo.png";
+import Logo from "../assets/images/logo.webp";
 import {
   MdKeyboardArrowDown,
   MdKeyboardArrowUp,
@@ -38,7 +38,7 @@ export const CustomNavbar = () => {
         <div className="container-fluid px-3 px-xl-5 position-relative">
           <div className="d-flex justify-content-between align-items-center navbar-inner-row">
             <a href="/" onClick={reloadWebsite} className="navbar-brand-link">
-              <img src={Logo} alt="Future Foundation School Logo" className="navbar-logo" />
+              <img src={Logo} alt="Future Foundation School Logo" width="320" height="320" className="navbar-logo" />
               <div className="navbar-brand-text">
                 <span className="navbar-brand-title">FUTURE FOUNDATION</span>
                 <span className="navbar-brand-subtitle">SCHOOL &amp; COLLEGE</span>
@@ -123,7 +123,7 @@ export const CustomNavbar = () => {
             closeMobileMenu();
             reloadWebsite(event);
           }}>
-            <img src={Logo} alt="Future Foundation School Logo" className="mobile_nav_logo" />
+            <img src={Logo} alt="Future Foundation School Logo" width="320" height="320" className="mobile_nav_logo" />
             <div className="navbar-brand-text">
               <span className="navbar-brand-title">FUTURE FOUNDATION</span>
               <span className="navbar-brand-subtitle">SCHOOL &amp; COLLEGE</span>

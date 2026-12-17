@@ -2,16 +2,8 @@ import React, { useEffect } from "react";
 import "./About.css";
 import DressCodeLeft from "../../../../assets/images/admission/dress_code_left.svg";
 import DressCodeRight from "../../../../assets/images/admission/dress_code_right.svg";
-import AOS from "aos";
-import "aos/dist/aos.css";
 
 export const AboutSection = () => {
-  useEffect(() => {
-    AOS.init({
-      offset: 300,
-      duration: 1000,
-    });
-  }, []);
 
   return (
     <div className="container-fluid py-5 bg-discipline-color">
@@ -19,11 +11,11 @@ export const AboutSection = () => {
         <div className="row align-items-center justify-content-center">
           <div className="col-lg-3 col-md-4 d-none d-md-flex justify-content-center" data-aos="fade-right">
             <div className="discipline-img-wrapper">
-              <img src={DressCodeLeft} alt="School Uniform Guidelines" className="discipline-side-img img-fluid" />
+              <img src={DressCodeLeft} alt="School Uniform Guidelines" className="discipline-side-img img-fluid"  width="500" height="500" loading="lazy" decoding="async"/>
             </div>
           </div>
           <div className="col-lg-6 col-md-8 d-flex flex-column align-items-center text-center px-lg-4" data-aos="fade-up">
-            <h1 className="discipline-about-title">Dress Code & Grooming Regulations</h1>
+            <h2 className="discipline-about-title">Dress Code, Uniform Standards &amp; Grooming Regulations</h2>
             <div className="discipline-title-line"></div>
             <p className="discipline-about-desp">
               The discipline, conduct, and dress code regulations at Future Foundation Schools are designed to help students maintain a high standard of personal appearance that aligns with our institutional values. Every student is expected to demonstrate pride in their appearance, as it reflects on both the individual and our school community as a whole. An essential part of character building and career preparation is learning to dress appropriately for different environments and occasions.
@@ -92,7 +84,7 @@ export const AboutSection = () => {
           </div>
           <div className="col-lg-3 col-md-4 d-none d-lg-flex justify-content-center" data-aos="fade-left">
             <div className="discipline-img-wrapper">
-              <img src={DressCodeRight} alt="Discipline & Campus Standards" className="discipline-side-img img-fluid" />
+              <img src={DressCodeRight} alt="Discipline & Campus Standards" className="discipline-side-img img-fluid"  width="500" height="500" loading="lazy" decoding="async"/>
             </div>
           </div>
         </div>

@@ -1,15 +1,7 @@
 import React, { useEffect } from "react";
 import "./About.css";
-import AOS from "aos";
-import "aos/dist/aos.css";
 
 export const AboutSection = () => {
-  useEffect(() => {
-    AOS.init({
-      offset: 300,
-      duration: 1000,
-    });
-  }, []);
 
   return (
     <div className="container-fluid franchise-models-container">
@@ -18,7 +10,7 @@ export const AboutSection = () => {
           What started as a single, visionary branch has now proudly expanded into a prestigious network of 70+ branches across Pakistan.
         </p>
 
-        <h2 className="section-heading types-of-schools-heading">Our School Network</h2>
+        <h2 className="section-heading types-of-schools-heading">Future Foundation School Campuses across Pakistan</h2>
         <ul className="types-of-schools-list">
           <li data-aos="fade-right" data-aos-delay="100">
             Throughout this incredible journey of growth, the cornerstone of our success has remained unchanged: the quality of our mentorship.
@@ -32,9 +24,9 @@ export const AboutSection = () => {
         </ul>
       </div>
       <div className="models-header-bg">
-        <h1 className="franchise-models-heading" data-aos="zoom-in">
+        <h2 className="franchise-models-heading" data-aos="zoom-in">
           Academic Excellence Across the Network
-        </h1>
+        </h2>
       </div>
       <div className="models-grid-container container">
         <div className="model-circle primary" data-aos="flip-left" data-aos-delay="100">

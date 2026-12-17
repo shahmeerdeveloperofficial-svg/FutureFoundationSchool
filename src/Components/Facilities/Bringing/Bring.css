@@ -1,19 +1,125 @@
 @import url('../../../App.css');
 
 .bg-bring-fc-color {
-    background: var(--secondaryblueColor);
+    background: linear-gradient(135deg, #061D52 0%, #0B43BD 55%, #1254E8 100%);
+    padding: 64px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.fac_bring_eyebrow {
+    display: inline-block;
+    background: rgba(248, 209, 94, 0.16);
+    color: #F8D15E;
+    border: 1px solid rgba(248, 209, 94, 0.45);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.fac_bring_title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.2;
+    color: #ffffff;
+    margin-bottom: 16px;
+}
+
+.fac_bring_desc {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.02rem;
+    line-height: 1.7;
+    color: #E0ECFF;
+    margin-bottom: 24px;
+}
+
+.fac_bring_actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.fac_bring_primary_btn {
+    background: linear-gradient(135deg, #F8D15E 0%, #D4AF37 100%);
+    color: #061D52;
+    border: none;
+    border-radius: 999px;
+    padding: 12px 24px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    text-decoration: none;
+}
+
+.fac_bring_primary_btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(212, 175, 55, 0.5);
+    color: #061D52;
+}
+
+.fac_bring_secondary_btn {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    padding: 12px 22px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 0.92rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: background-color 0.25s ease;
+}
+
+.fac_bring_secondary_btn:hover {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
 }
 
 .wave-container {
     position: relative;
-    display: inline-block;
-    border-radius: 30px;
+    display: block;
+    width: 100%;
+    border-radius: 24px;
     overflow: hidden;
+    border: 3px solid rgba(248, 209, 94, 0.55);
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
 }
 
 .wave-image {
     display: block;
     width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    transition: transform 0.45s ease;
+}
+
+.wave-container:hover .wave-image {
+    transform: scale(1.03);
+}
+
+.wave-container-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(6, 29, 82, 0.15) 0%, rgba(6, 29, 82, 0.52) 100%);
+    pointer-events: none;
 }
 
 /* Play Button */
@@ -22,20 +128,30 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 70px;
-    height: 70px;
+    width: 74px;
+    height: 74px;
     border-radius: 50%;
-    background: #DAD3CF;
+    background: rgba(248, 209, 94, 0.95);
     display: flex;
     justify-content: center;
     align-items: center;
     z-index: 2;
     cursor: pointer;
+    border: none;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    transition: transform 0.25s ease;
+}
+
+.wave-container:hover .play-button {
+    transform: translate(-50%, -50%) scale(1.08);
 }
 
 .play-icon {
-    position: absolute;
+    position: relative;
     z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 /* Wave Animation */
@@ -44,8 +160,8 @@
     width: 100%;
     height: 100%;
     border-radius: 50%;
-    border: 10px solid rgba(255, 255, 255, 0.5);
-    animation: waveAnimation 2s infinite ease-out;
+    border: 8px solid rgba(248, 209, 94, 0.5);
+    animation: waveAnimation 2.2s infinite ease-out;
     z-index: 1;
 }
 
@@ -54,11 +170,11 @@
 }
 
 .wave2 {
-    animation-delay: 0.5s;
+    animation-delay: 0.6s;
 }
 
 .wave3 {
-    animation-delay: 1s;
+    animation-delay: 1.2s;
 }
 
 @keyframes waveAnimation {
@@ -68,17 +184,7 @@
     }
 
     100% {
-        transform: scale(2.5);
+        transform: scale(2.2);
         opacity: 0;
     }
-}
-
-.bring-img{
-    position: absolute;
-    right: 0;
-}
-
-.bring-grass-img{
-    margin-top: 11.5rem;
-    width: 96%;
 }

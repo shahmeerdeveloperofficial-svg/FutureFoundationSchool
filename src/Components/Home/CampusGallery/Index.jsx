@@ -3,26 +3,26 @@ import { FaLink, FaTimes, FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import "./CampusGallery.css";
 
 // Project Asset Images
-import aiRoboticsImg from "../../../assets/images/doc/ai-robotics.png";
-import outdoorTripsImg from "../../../assets/images/doc/outdoor-trips.png";
-import personalityDocImg from "../../../assets/images/doc/personality-docx.png";
-import admissionOneImg from "../../../assets/images/admission/1.png";
-import admissionTwoImg from "../../../assets/images/admission/2.png";
-import curOneImg from "../../../assets/images/curiculum/1.png";
-import curTwoImg from "../../../assets/images/curiculum/2.png";
-import curFourImg from "../../../assets/images/curiculum/4.png";
-import curFiveImg from "../../../assets/images/curiculum/5.png";
-import curSixImg from "../../../assets/images/curiculum/6.png";
-import curSevenImg from "../../../assets/images/curiculum/7.png";
-import curEightImg from "../../../assets/images/curiculum/8.png";
-import graduationImg from "../../../assets/images/graduation.png";
-import homeworkImg from "../../../assets/images/homework.png";
-import heroOneImg from "../../../assets/images/hero_one.png";
-import lmsCardOne from "../../../assets/images/Lms/card-one.jpg";
-import lmsCardTwo from "../../../assets/images/Lms/card-two.jpg";
-import lmsCardThree from "../../../assets/images/Lms/card-three.jpg";
-import lmsCardImg from "../../../assets/images/Lms/card.jpg";
-import supportGuideImg from "../../../assets/images/doc/support-guides.png";
+import aiRoboticsImg from "../../../assets/images/doc/ai-robotics.webp";
+import outdoorTripsImg from "../../../assets/images/doc/outdoor-trips.webp";
+import personalityDocImg from "../../../assets/images/doc/personality-docx.webp";
+import admissionOneImg from "../../../assets/images/admission/1.webp";
+import admissionTwoImg from "../../../assets/images/admission/2.webp";
+import curOneImg from "../../../assets/images/curiculum/1.webp";
+import curTwoImg from "../../../assets/images/curiculum/2.webp";
+import curFourImg from "../../../assets/images/curiculum/4.webp";
+import curFiveImg from "../../../assets/images/curiculum/5.webp";
+import curSixImg from "../../../assets/images/curiculum/6.webp";
+import curSevenImg from "../../../assets/images/curiculum/7.webp";
+import curEightImg from "../../../assets/images/curiculum/8.webp";
+import graduationImg from "../../../assets/images/graduation.webp";
+import homeworkImg from "../../../assets/images/homework.webp";
+import heroOneImg from "../../../assets/images/hero_one.webp";
+import lmsCardOne from "../../../assets/images/Lms/card-one.webp";
+import lmsCardTwo from "../../../assets/images/Lms/card-two.webp";
+import lmsCardThree from "../../../assets/images/Lms/card-three.webp";
+import lmsCardImg from "../../../assets/images/Lms/card.webp";
+import supportGuideImg from "../../../assets/images/doc/support-guides.webp";
 
 // Exact PIS Categories as shown in user screenshot
 const CATEGORIES = [
@@ -462,7 +462,10 @@ export const CampusGallerySection = () => {
                 <img 
                   src={item.image} 
                   alt={item.title} 
+                  width="600"
+                  height="400"
                   loading="lazy" 
+                  decoding="async" 
                   className="pis-gallery-img"
                 />
                 
@@ -513,6 +516,8 @@ export const CampusGallerySection = () => {
                 <img 
                   src={filteredList[lightboxIndex].image} 
                   alt={filteredList[lightboxIndex].title} 
+                  width="800"
+                  height="533"
                   className="pis-lightbox-img"
                 />
               </div>

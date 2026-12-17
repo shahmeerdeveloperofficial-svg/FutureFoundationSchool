@@ -3,6 +3,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { routePaths } from "../src/routePaths.js";
+import { seoMap } from "../src/seoMap.js";
+import { structuredDataMap } from "../src/structuredDataMap.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -38,8 +40,60 @@ function copyDirContents(sourceDir, targetDir) {
   }
 }
 
-function htmlForRoute(template, appHtml) {
-  return template.replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
+function escapeHtmlAttr(str) {
+  return str.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function htmlForRoute(template, appHtml, routePath) {
+  let html = template.replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
+  const seo = seoMap[routePath];
+  if (!seo) {
+    return html;
+  }
+
+  const pageCanonical = `https://futurefoundationschool.edu.pk${routePath === "/" ? "/" : routePath}`;
+  const pageTitle = seo.title;
+  const pageDescription = seo.description;
+
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtmlAttr(pageTitle)}</title>`);
+  html = html.replace(/<meta\s+name="title"\s+content="[^"]*"\s*\/?>/i, `<meta name="title" content="${escapeHtmlAttr(pageTitle)}" />`);
+  html = html.replace(/<meta\s+name="description"[\s\S]*?\/?>/i, `<meta name="description" content="${escapeHtmlAttr(pageDescription)}" />`);
+  html = html.replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, `<link rel="canonical" href="${pageCanonical}" />`);
+
+  html = html.replace(/<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:title" content="${escapeHtmlAttr(pageTitle)}" />`);
+  html = html.replace(/<meta\s+property="og:description"[\s\S]*?\/?>/i, `<meta property="og:description" content="${escapeHtmlAttr(pageDescription)}" />`);
+  html = html.replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:url" content="${pageCanonical}" />`);
+
+  html = html.replace(/<meta\s+property="twitter:title"\s+content="[^"]*"\s*\/?>/i, `<meta property="twitter:title" content="${escapeHtmlAttr(pageTitle)}" />`);
+  html = html.replace(/<meta\s+property="twitter:description"[\s\S]*?\/?>/i, `<meta property="twitter:description" content="${escapeHtmlAttr(pageDescription)}" />`);
+  html = html.replace(/<meta\s+property="twitter:url"\s+content="[^"]*"\s*\/?>/i, `<meta property="twitter:url" content="${pageCanonical}" />`);
+
+  const structuredData = structuredDataMap[routePath] || structuredDataMap["/"];
+  const formattedJsonLd = JSON.stringify(structuredData, null, 2);
+  const jsonLdTag = `<script type="application/ld+json">\n${formattedJsonLd}\n    </script>`;
+
+  if (/<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/i.test(html)) {
+    html = html.replace(/<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/i, jsonLdTag);
+  } else {
+    html = html.replace("</head>", `  ${jsonLdTag}\n  </head>`);
+  }
+
+  if (routePath === "/") {
+    const heroImgMatch = appHtml.match(/\/website-assets\/hero_img-[A-Za-z0-9_-]+\.webp/);
+    let preloads = "";
+    if (heroImgMatch) {
+      preloads += `    <link rel="preload" as="image" href="${heroImgMatch[0]}" fetchpriority="high" />\n`;
+    }
+    const fontMatch = html.match(/\/website-assets\/RecoletaAlt-Regular-[A-Za-z0-9_-]+\.ttf/);
+    if (fontMatch) {
+      preloads += `    <link rel="preload" as="font" type="font/ttf" href="${fontMatch[0]}" crossorigin="anonymous" />\n`;
+    }
+    if (preloads) {
+      html = html.replace("</head>", `${preloads}  </head>`);
+    }
+  }
+
+  return html;
 }
 
 function findTagStart(html, marker, tagName) {
@@ -159,10 +213,16 @@ function classifyAsset(fileName) {
 }
 
 function createAssetCopies() {
-  const assetSourceDir = path.join(outDir, "assets");
+  const assetSourceDir = fs.existsSync(path.join(outDir, "website-assets"))
+    ? path.join(outDir, "website-assets")
+    : path.join(outDir, "assets");
   const organizedAssetsDir = path.join(outDir, "assets-organized");
 
   ensureCleanDir(organizedAssetsDir);
+
+  if (!fs.existsSync(assetSourceDir)) {
+    return;
+  }
 
   for (const fileName of fs.readdirSync(assetSourceDir)) {
     const sourcePath = path.join(assetSourceDir, fileName);
@@ -212,7 +272,7 @@ function outputPathForRoute(routePath) {
   return path.join(outDir, cleanRoute, "index.html");
 }
 
-run("npm run build");
+run("npm run build:vite");
 run("npx vite build --ssr src/entry-server.jsx --outDir dist-ssr");
 
 ensureCleanDir(outDir);
@@ -224,10 +284,24 @@ const { render } = await import(serverEntryUrl);
 
 for (const routePath of routePaths) {
   const appHtml = render(routePath);
+  const pageHtml = htmlForRoute(template, appHtml, routePath);
   const destination = outputPathForRoute(routePath);
 
   fs.mkdirSync(path.dirname(destination), { recursive: true });
-  fs.writeFileSync(destination, htmlForRoute(template, appHtml), "utf8");
+  fs.writeFileSync(destination, pageHtml, "utf8");
+
+  const distDestination =
+    routePath === "/"
+      ? path.join(distDir, "index.html")
+      : path.join(distDir, routePath.replace(/^\/+/, ""), "index.html");
+  fs.mkdirSync(path.dirname(distDestination), { recursive: true });
+  fs.writeFileSync(distDestination, pageHtml, "utf8");
+
+  if (routePath !== "/") {
+    const cleanRoute = routePath.replace(/^\/+/, "");
+    fs.writeFileSync(path.join(outDir, `${cleanRoute}.html`), pageHtml, "utf8");
+    fs.writeFileSync(path.join(distDir, `${cleanRoute}.html`), pageHtml, "utf8");
+  }
 }
 
 for (const routePath of routePaths) {

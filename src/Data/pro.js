@@ -1,12 +1,12 @@
-import Owner from "../assets/images/owner.png";
-import director2 from "../assets/images/director2.png";
-import Pro from "../assets/images/pro.png";
-import Pro2 from "../assets/images/pro 2.png";
-import Fish from "../assets/images/pro_fish.png";
-import Circle from "../assets/images/pro_circle.png";
-import Person from "../assets/images/pro_person.png";
-import Triangle from "../assets/images/pro_triangle.png";
-import Cur_Circle from "../assets/images/cur_circle.png";
+import Owner from "../assets/images/owner.webp";
+import director2 from "../assets/images/director2.webp";
+import Pro from "../assets/images/pro.webp";
+import Pro2 from "../assets/images/pro_2.webp";
+import Fish from "../assets/images/pro_fish.webp";
+import Circle from "../assets/images/pro_circle.webp";
+import Person from "../assets/images/pro_person.webp";
+import Triangle from "../assets/images/pro_triangle.webp";
+import Cur_Circle from "../assets/images/cur_circle.webp";
 import SessionGlobe from "../assets/images/session-globe.svg";
 import SessionSchool from "../assets/images/session-school.svg";
 import SessionPeople from "../assets/images/session-people.svg";
@@ -16,30 +16,30 @@ import SessionRobot from "../assets/images/session-robot.svg";
 import SessionMic from "../assets/images/session-mic.svg";
 import SessionBoard from "../assets/images/session-board.svg";
 import SessionCompass from "../assets/images/session-compass.svg";
-import One from "../assets/images/one.png";
-import Two from "../assets/images/two.png";
-import Three from "../assets/images/three.png";
-import Four from "../assets/images/four.png";
-import Cur from "../assets/images/cur_one.png";
-import Cur_plus from "../assets/images/cur_one_plus.png";
-import Cur_one from "../assets/images/cur_two.png";
-import Cur_one_plus from "../assets/images/cur_two_plus.png";
-import Cur_two from "../assets/images/cur_three.png";
-import Cur_two_plus from "../assets/images/cur_three_plus.png";
-import Cur_three from "../assets/images/cur_four.png";
-import Cur_three_plus from "../assets/images/cur_four_plus.png";
-import Cur_four from "../assets/images/cur_five.png";
-import Cur_four_plus from "../assets/images/cur_five_plus.png";
-import Cur_five from "../assets/images/cur_six.png";
-import Cur_five_plus from "../assets/images/cur_six_plus.png";
-import Star from "../assets/images/parents_star.png";
-import Test_Person from "../assets/images/parents_person.png";
-import Test_Person2 from "../assets/images/parent_person2.png";
-import Test_Person3 from "../assets/images/parent_person3.png";
-import Test_Person4 from "../assets/images/parent_person4.png";
-import TeacherLeftDoc from "../assets/images/doc/teacher-left.png";
-import TeacherRightDoc from "../assets/images/doc/teacher-right.png";
-import CoDirectorWord from "../assets/images/doc/co-director-cutout.png";
+import One from "../assets/images/one.webp";
+import Two from "../assets/images/two.webp";
+import Three from "../assets/images/three.webp";
+import Four from "../assets/images/four.webp";
+import Cur from "../assets/images/cur_one.webp";
+import Cur_plus from "../assets/images/cur_one_plus.webp";
+import Cur_one from "../assets/images/cur_two.webp";
+import Cur_one_plus from "../assets/images/cur_two_plus.webp";
+import Cur_two from "../assets/images/cur_three.webp";
+import Cur_two_plus from "../assets/images/cur_three_plus.webp";
+import Cur_three from "../assets/images/cur_four.webp";
+import Cur_three_plus from "../assets/images/cur_four_plus.webp";
+import Cur_four from "../assets/images/cur_five.webp";
+import Cur_four_plus from "../assets/images/cur_five_plus.webp";
+import Cur_five from "../assets/images/cur_six.webp";
+import Cur_five_plus from "../assets/images/cur_six_plus.webp";
+import Star from "../assets/images/parents_star.webp";
+import Test_Person from "../assets/images/parents_person.webp";
+import Test_Person2 from "../assets/images/parent_person2.webp";
+import Test_Person3 from "../assets/images/parent_person3.webp";
+import Test_Person4 from "../assets/images/parent_person4.webp";
+import TeacherLeftDoc from "../assets/images/doc/teacher-left.webp";
+import TeacherRightDoc from "../assets/images/doc/teacher-right.webp";
+import CoDirectorWord from "../assets/images/doc/co-director-cutout.webp";
 
 export const messages = {
   Chairman: {
@@ -138,7 +138,7 @@ export const smartactivity = [
   {
     name: "National & International Competitions",
     description:
-      "Preparing our students to shine on global stages by participating in prestigious worldwide and national academic contests, math Olympiads, and science competitions.",
+      "Preparing students to shine on national and global stages in math, science, and academic contests.",
     image: Fish,
     imageone: SessionGlobe,
     imageHeight: "200px",
@@ -147,7 +147,7 @@ export const smartactivity = [
   {
     name: "Talent Hunt Day",
     description:
-      "A dedicated platform celebrating individual creativity, where students confidently showcase their unique skills in arts, innovation, and performing arts.",
+      "A special day where students share their talents in art, speech, and creative projects.",
     image: Circle,
     imageone: SessionPeople,
     imageHeight: "200px",
@@ -156,7 +156,7 @@ export const smartactivity = [
   {
     name: "Annual Sports Day",
     description:
-      "Fostering teamwork, discipline, and physical fitness through high-energy track events, team sports, and healthy competitive games.",
+      "Building teamwork, fitness, and school spirit through athletic games and team races.",
     image: Triangle,
     imageone: SessionSchool,
     imageHeight: "200px",
@@ -165,7 +165,7 @@ export const smartactivity = [
   {
     name: "EPL for Montessori",
     description:
-      "Empowering our youngest learners with essential real-world skills, hand-eye coordination, independence, and self-reliance through specialized, hands-on Montessori exercises.",
+      "Helping young learners build daily life skills, focus, and independence through Montessori activities.",
     image: Person,
     imageone: SessionTrophy,
     imageHeight: "200px",
@@ -174,7 +174,7 @@ export const smartactivity = [
   {
     name: "Recreational & Educational Trips",
     description:
-      "Expanding horizons outside the classroom through carefully planned excursions, historical visits, and outdoor learning adventures.",
+      "Expanding learning beyond the classroom through guided field trips, nature visits, and historical tours.",
     image: Fish,
     imageone: SessionCompass,
     imageHeight: "200px",
@@ -183,7 +183,7 @@ export const smartactivity = [
   {
     name: "Robotics & AI Exploration",
     description:
-      "Hands-on workshops where students design, build, and program interactive projects, bringing coding and science to life.",
+      "Fun workshops where students design, build, and code their own working robotics projects.",
     image: Circle,
     imageone: SessionRobot,
     imageHeight: "200px",
@@ -192,7 +192,7 @@ export const smartactivity = [
   {
     name: "Global Skills & Public Speaking Circles",
     description:
-      "Dynamic presentation and debate sessions that build digital citizenship, confidence, and cross-cultural communication.",
+      "Interactive speaking and debate circles that build confidence and clear communication.",
     image: Triangle,
     imageone: SessionMic,
     imageHeight: "200px",
@@ -201,7 +201,7 @@ export const smartactivity = [
   {
     name: "Annual Model Exhibitions",
     description:
-      "A cornerstone of our talent development strategy, these exhibitions provide a premier public platform for students to present their practical innovations, scientific projects, and creative designs.",
+      "Annual exhibitions where students present their science models, creative ideas, and practical inventions.",
     image: Person,
     imageone: SessionRacket,
     imageHeight: "200px",
@@ -245,7 +245,7 @@ export const Curdata = [
     id: 1,
     name: "Montessori Wing",
     description:
-      "A vibrant, activity-based environment designed to cultivate natural curiosity, sensory development, and foundational learning skills in our youngest learners.",
+      "A lively, hands-on space where young children build curiosity, sensory skills, and early learning habits.",
     image: Cur,
     imageone: Cur_plus,
     imagecir: Cur_Circle,
@@ -263,7 +263,7 @@ export const Curdata = [
     id: 3,
     name: "Digital Education",
     description:
-      "Preparing students for tomorrow by integrating advanced computing, digital literacy, Artificial Intelligence, and hands-on robotics early in their education.",
+      "Equips students with modern computer skills, digital literacy, and basic coding.",
     image: Cur_two,
     imageone: Cur_two_plus,
     imagecir: Cur_Circle,
@@ -272,7 +272,7 @@ export const Curdata = [
     id: 4,
     name: "AI & Robotics",
     description:
-      "Hands-on learning that introduces students to AI, coding, and robotics in a creative way.",
+      "Hands-on learning that introduces students to coding, robotics, and smart technology.",
     image: Cur_three,
     imageone: Cur_three_plus,
     imagecir: Cur_Circle,
@@ -281,7 +281,7 @@ export const Curdata = [
     id: 5,
     name: "STEAM Learning",
     description:
-      "An interdisciplinary approach focusing on Science, Technology, Engineering, Arts, and Mathematics to foster critical thinking, creativity, and real-world problem-solving.",
+      "Connects science, technology, arts, and math through fun, practical team projects.",
     image: Cur_four,
     imageone: Cur_four_plus,
     imagecir: Cur_Circle,
@@ -290,7 +290,7 @@ export const Curdata = [
     id: 6,
     name: "Competency-Based Education",
     description:
-      "Shifting the focus from rote memorization to deep understanding, ensuring students achieve true mastery over their learning outcomes.",
+      "Focuses on real understanding and mastery, helping every child learn with confidence.",
     image: Cur_five,
     imageone: Cur_five_plus,
     imagecir: Cur_Circle,

@@ -1,36 +1,34 @@
 import React, { useState, useEffect } from "react";
 import "./Gallery.css";
 import { MdZoomIn, MdClose, MdNavigateNext, MdNavigateBefore } from "react-icons/md";
-import AOS from "aos";
-import "aos/dist/aos.css";
 
-// Import all 26 gallery images
-import img01 from "../../../assets/images/gallery/ffs_gallery_01.jpeg";
-import img02 from "../../../assets/images/gallery/ffs_gallery_02.jpeg";
-import img03 from "../../../assets/images/gallery/ffs_gallery_03.jpeg";
-import img04 from "../../../assets/images/gallery/ffs_gallery_04.jpeg";
-import img05 from "../../../assets/images/gallery/ffs_gallery_05.jpeg";
-import img06 from "../../../assets/images/gallery/ffs_gallery_06.jpeg";
-import img07 from "../../../assets/images/gallery/ffs_gallery_07.jpeg";
-import img08 from "../../../assets/images/gallery/ffs_gallery_08.jpeg";
-import img09 from "../../../assets/images/gallery/ffs_gallery_09.jpeg";
-import img10 from "../../../assets/images/gallery/ffs_gallery_10.jpeg";
-import img11 from "../../../assets/images/gallery/ffs_gallery_11.jpeg";
-import img12 from "../../../assets/images/gallery/ffs_gallery_12.jpeg";
-import img13 from "../../../assets/images/gallery/ffs_gallery_13.jpeg";
-import img14 from "../../../assets/images/gallery/ffs_gallery_14.jpeg";
-import img15 from "../../../assets/images/gallery/ffs_gallery_15.jpeg";
-import img16 from "../../../assets/images/gallery/ffs_gallery_16.jpeg";
-import img17 from "../../../assets/images/gallery/ffs_gallery_17.jpeg";
-import img18 from "../../../assets/images/gallery/ffs_gallery_18.jpeg";
-import img19 from "../../../assets/images/gallery/ffs_gallery_19.jpeg";
-import img20 from "../../../assets/images/gallery/ffs_gallery_20.jpeg";
-import img21 from "../../../assets/images/gallery/ffs_gallery_21.jpeg";
-import img22 from "../../../assets/images/gallery/ffs_gallery_22.jpeg";
-import img23 from "../../../assets/images/gallery/ffs_gallery_23.jpeg";
-import img24 from "../../../assets/images/gallery/ffs_gallery_24.jpeg";
-import img25 from "../../../assets/images/gallery/ffs_gallery_25.jpeg";
-import img26 from "../../../assets/images/gallery/ffs_gallery_26.jpeg";
+// import all 26 gallery images
+import img01 from "../../../assets/images/gallery/ffs_gallery_01.webp";
+import img02 from "../../../assets/images/gallery/ffs_gallery_02.webp";
+import img03 from "../../../assets/images/gallery/ffs_gallery_03.webp";
+import img04 from "../../../assets/images/gallery/ffs_gallery_04.webp";
+import img05 from "../../../assets/images/gallery/ffs_gallery_05.webp";
+import img06 from "../../../assets/images/gallery/ffs_gallery_06.webp";
+import img07 from "../../../assets/images/gallery/ffs_gallery_07.webp";
+import img08 from "../../../assets/images/gallery/ffs_gallery_08.webp";
+import img09 from "../../../assets/images/gallery/ffs_gallery_09.webp";
+import img10 from "../../../assets/images/gallery/ffs_gallery_10.webp";
+import img11 from "../../../assets/images/gallery/ffs_gallery_11.webp";
+import img12 from "../../../assets/images/gallery/ffs_gallery_12.webp";
+import img13 from "../../../assets/images/gallery/ffs_gallery_13.webp";
+import img14 from "../../../assets/images/gallery/ffs_gallery_14.webp";
+import img15 from "../../../assets/images/gallery/ffs_gallery_15.webp";
+import img16 from "../../../assets/images/gallery/ffs_gallery_16.webp";
+import img17 from "../../../assets/images/gallery/ffs_gallery_17.webp";
+import img18 from "../../../assets/images/gallery/ffs_gallery_18.webp";
+import img19 from "../../../assets/images/gallery/ffs_gallery_19.webp";
+import img20 from "../../../assets/images/gallery/ffs_gallery_20.webp";
+import img21 from "../../../assets/images/gallery/ffs_gallery_21.webp";
+import img22 from "../../../assets/images/gallery/ffs_gallery_22.webp";
+import img23 from "../../../assets/images/gallery/ffs_gallery_23.webp";
+import img24 from "../../../assets/images/gallery/ffs_gallery_24.webp";
+import img25 from "../../../assets/images/gallery/ffs_gallery_25.webp";
+import img26 from "../../../assets/images/gallery/ffs_gallery_26.webp";
 
 const galleryData = [
   {
@@ -39,7 +37,7 @@ const galleryData = [
     category: "campus",
     badge: "State-of-the-Art Campus",
     title: "Future Foundation School Main Campus",
-    description: "Our purpose-built campus features modern architectural infrastructure, spacious smart classrooms, and world-class educational amenities designed to inspire future leaders."
+    description: "Our modern campus features smart classrooms and bright spaces that inspire young learners."
   },
   {
     id: 2,
@@ -47,7 +45,7 @@ const galleryData = [
     category: "sports",
     badge: "Sports Gala",
     title: "Vibrant Cheerleading & Athletic Spirit",
-    description: "Students demonstrating teamwork, physical agility, and enthusiasm during the annual sports gala on our lush green international-standard turf grounds."
+    description: "Students show teamwork and energy during our annual sports gala on our green sports grounds."
   },
   {
     id: 3,
@@ -55,7 +53,7 @@ const galleryData = [
     category: "sports",
     badge: "Annual Sports Day",
     title: "Annual Sports Day Celebration",
-    description: "Future Foundation School & FD College students and faculty coming together to celebrate energetic sportsmanship, discipline, and healthy athletic competition."
+    description: "Students and teachers celebrate sportsmanship, fitness, and team spirit during sports day."
   },
   {
     id: 4,
@@ -63,7 +61,7 @@ const galleryData = [
     category: "academics",
     badge: "Excellence Awards",
     title: "Recognizing Academic Stars",
-    description: "Our visionary leadership and honorable guests honoring exceptional students with prestigious merit trophies and scholarships for outstanding academic performance."
+    description: "Honoring top students with merit trophies and awards for outstanding school results."
   },
   {
     id: 5,
@@ -71,7 +69,7 @@ const galleryData = [
     category: "events",
     badge: "Character & Values",
     title: "Soulful Dua & Islamic Values",
-    description: "Nurturing spiritual enlightenment and moral values in young minds through soulful prayers, Hamd-o-Naat recitation, and Islamic character-building programs."
+    description: "Building moral values in young minds through daily prayers and Islamic character programs."
   },
   {
     id: 6,
@@ -79,7 +77,7 @@ const galleryData = [
     category: "sports",
     badge: "Track & Field",
     title: "Junior Champions Track Race",
-    description: "Energetic junior students competing in fast-paced track events, fostering resilience, active health habits, and a true winning mindset from an early age."
+    description: "Young students compete in sprint races, building health habits and confidence early."
   },
   {
     id: 7,
@@ -87,7 +85,7 @@ const galleryData = [
     category: "academics",
     badge: "FBISE Top Positions",
     title: "FBISE Result Declaration Ceremony",
-    description: "FFS students standing tall alongside honorable federal dignitaries at the official FBISE ceremony after securing historic board positions."
+    description: "Celebrating top positions in board exams alongside teachers and proud families."
   },
   {
     id: 8,
@@ -95,7 +93,7 @@ const galleryData = [
     category: "events",
     badge: "Grand Convention",
     title: "Mega Annual Convention & Prize Distribution",
-    description: "Chairman Mr. Rana Sohail Ahmed addressing a colossal audience of parents, students, and guests during the grand mega convention in the main auditorium."
+    description: "Chairman Rana Sohail Ahmed addresses families at our annual prize distribution event."
   },
   {
     id: 9,
@@ -103,7 +101,7 @@ const galleryData = [
     category: "events",
     badge: "Annual Festival",
     title: "Colors of Culture & Creativity",
-    description: "Students showcasing their artistic talents, public speaking skills, and theatrical performances at the grand annual cultural festival."
+    description: "Students share artistic talents, stage plays, and speeches at the annual school festival."
   },
   {
     id: 10,
@@ -111,7 +109,7 @@ const galleryData = [
     category: "academics",
     badge: "1st Position Worldwide",
     title: "Worldwide 1st Position in Federal Board",
-    description: "Celebrating our star student Aqsa Farooq for securing 1st Position Worldwide in the Federal Board (SSC-II Humanities Group) with remarkable distinction."
+    description: "Celebrating Aqsa Farooq for earning 1st position worldwide in federal board exams."
   },
   {
     id: 11,
@@ -119,7 +117,7 @@ const galleryData = [
     category: "campus",
     badge: "Interactive Learning",
     title: "Collaborative Learning Environments",
-    description: "Engaging classroom environments where dedicated educators guide students through experiential learning, STEM inquiry, and creative exploration."
+    description: "Teachers guide students through interactive lessons, creative experiments, and team projects."
   },
   {
     id: 12,
@@ -127,7 +125,7 @@ const galleryData = [
     category: "events",
     badge: "Leadership & Honors",
     title: "Student Council Investiture",
-    description: "Badging future leaders and instilling a sense of responsibility, civic duty, integrity, and proactive leadership across student houses."
+    description: "Welcoming new student leaders and building a sense of service, teamwork, and care."
   },
   {
     id: 13,
@@ -135,7 +133,7 @@ const galleryData = [
     category: "sports",
     badge: "Sports Gala Medals",
     title: "Trophy & Medal Distribution",
-    description: "Proud athletic champions receiving medals and certificates for exemplary performances in football, cricket, sprint races, and gymnastics."
+    description: "Proud winners receive medals and ribbons for their great effort in sports."
   },
   {
     id: 14,
@@ -143,7 +141,7 @@ const galleryData = [
     category: "academics",
     badge: "Merit Distinction",
     title: "Academic Honor Roll Awards",
-    description: "Honoring high achievers who attained A+ grades across various disciplines with gold medals and certificates of distinction."
+    description: "Celebrating students who earned top marks with honor medals and merit certificates."
   },
   {
     id: 15,
@@ -151,7 +149,7 @@ const galleryData = [
     category: "events",
     badge: "Stage & Drama",
     title: "Junior Angels Stage Performance",
-    description: "Early childhood education students captivating audiences with melodious national songs, patriotic tableaux, and heartfelt stage presentations."
+    description: "Early year students share national songs and poetry in a cheerful stage show."
   },
   {
     id: 16,
@@ -159,7 +157,7 @@ const galleryData = [
     category: "sports",
     badge: "Team Spirit",
     title: "Inter-House Football & Games",
-    description: "Fostering camaraderie, tactical coordination, and physical fitness through thrilling inter-house sports leagues and matches."
+    description: "Building friendship, fair play, and fitness through lively school sports matches."
   },
   {
     id: 17,
@@ -167,7 +165,7 @@ const galleryData = [
     category: "events",
     badge: "National Days",
     title: "Pakistan Day & Independence Celebrations",
-    description: "Instilling deep patriotism and national pride as students present inspiring speeches, national anthems, and colorful flag ceremonies."
+    description: "Students celebrate national days with speeches, anthems, and flag presentations."
   },
   {
     id: 18,
@@ -175,7 +173,7 @@ const galleryData = [
     category: "academics",
     badge: "Board Position Holders",
     title: "Exemplary Board Results",
-    description: "Our dedicated faculty standing proudly with top board achievers who set new benchmarks for educational excellence nationwide."
+    description: "Teachers stand proudly with top achievers who set great records in board exams."
   },
   {
     id: 19,
@@ -183,7 +181,7 @@ const galleryData = [
     category: "campus",
     badge: "Science & Robotics",
     title: "Hands-on Science & Innovation Lab",
-    description: "Empowering curious minds with modern science laboratories, robotics kits, and digital experiments to pioneer future scientific breakthroughs."
+    description: "Students explore science tools, build circuits, and test projects in modern labs."
   },
   {
     id: 20,
@@ -191,7 +189,7 @@ const galleryData = [
     category: "academics",
     badge: "Historic Distinction",
     title: "Grand Felicitation of Top Achievers",
-    description: "Chairman Mr. Rana Sohail Ahmed and school leaders presenting special honors to national-level high achievers and their proud families."
+    description: "School leaders present special honors to top board achievers and their parents."
   },
   {
     id: 21,
@@ -199,7 +197,7 @@ const galleryData = [
     category: "sports",
     badge: "Athletic Excellence",
     title: "Annual Sports Champions on the Podium",
-    description: "Young champions displaying true sportsmanship and celebration after winning gold, silver, and bronze in rigorous track and field events."
+    description: "Sports winners stand on the winners podium after exciting track and field games."
   },
   {
     id: 22,
@@ -207,7 +205,7 @@ const galleryData = [
     category: "events",
     badge: "Annual Function",
     title: "Grand Annual Function & Musical Tableaux",
-    description: "A spectacular celebration of student creativity, drama, educational skits, and traditional performances before a packed audience."
+    description: "A joyful event celebrating student plays, cultural songs, and creative arts on stage."
   },
   {
     id: 23,
@@ -215,7 +213,7 @@ const galleryData = [
     category: "campus",
     badge: "Early Childhood",
     title: "Montessori & Playgroup Learning Zone",
-    description: "A joyful, secure, and sensorial learning environment designed to build early cognitive skills, motor coordination, and curiosity."
+    description: "A safe, cheerful room where little learners explore, build motor skills, and play."
   },
   {
     id: 24,
@@ -223,7 +221,7 @@ const galleryData = [
     category: "events",
     badge: "Youth Talent Hunt",
     title: "Talent Hunt & Public Speaking Gala",
-    description: "Encouraging students to discover their unique voice, oratory skills, artistic talents, and creative writing through annual competitions."
+    description: "Students find their voice and share their skills in drawing, speech, and writing."
   },
   {
     id: 25,
@@ -231,7 +229,7 @@ const galleryData = [
     category: "events",
     badge: "Khidmat-e-Walidain",
     title: "Respect for Parents & Moral Values",
-    description: "Inculcating deep Islamic ethics and emotional bonding through our cherished Khidmat-e-Walidain tradition, teaching students humility and reverence for mothers."
+    description: "Teaching students respect, gratitude, and care for parents through meaningful school programs."
   },
   {
     id: 26,
@@ -239,7 +237,7 @@ const galleryData = [
     category: "academics",
     badge: "Board Position Recognition",
     title: "National Pride & Academic Glories",
-    description: "Honoring our exceptional high achievers whose brilliant board results bring immense pride and distinction to Future Foundation School."
+    description: "Honoring outstanding students whose board exam achievements bring joy to our school."
   }
 ];
 
@@ -255,14 +253,6 @@ export const GallerySection = () => {
   const [activeFilter, setActiveFilter] = useState("all");
   const [visibleCount, setVisibleCount] = useState(12);
   const [selectedImageIndex, setSelectedImageIndex] = useState(null);
-
-  useEffect(() => {
-    AOS.init({
-      offset: 120,
-      duration: 800,
-      once: true
-    });
-  }, []);
 
   const filteredData = activeFilter === "all"
     ? galleryData
@@ -295,7 +285,7 @@ export const GallerySection = () => {
           <h2 className="gallery_main_title">Glimpses of Excellence &amp; Vibrant Life at FFS</h2>
           <div className="gallery_title_underline" aria-hidden="true"></div>
           <p className="gallery_main_desc">
-            Discover the vibrant journey at Future Foundation School — from record-setting worldwide board positions and high-energy annual sports galas to soul-inspiring character-building events and dynamic stage celebrations.
+            Discover campus life at Future Foundation School. We celebrate academic honors, lively sports days, and inspiring character-building events.
           </p>
         </div>
 
@@ -337,6 +327,8 @@ export const GallerySection = () => {
                   <img
                     src={item.image}
                     alt={item.title}
+                    width="800"
+                    height="533"
                     className="gallery_img"
                     loading="lazy"
                     decoding="async"
@@ -408,6 +400,8 @@ export const GallerySection = () => {
               <img
                 src={displayedData[selectedImageIndex].image}
                 alt={displayedData[selectedImageIndex].title}
+                width="800"
+                height="533"
                 className="lightbox_img"
               />
             </div>

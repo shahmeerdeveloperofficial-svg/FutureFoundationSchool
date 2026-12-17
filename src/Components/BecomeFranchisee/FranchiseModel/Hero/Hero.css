@@ -1,7 +1,7 @@
 @import url('../../../../App.css');
 
 .hero_fmodel_bg {
-    background-image: url("../../../../assets/images/banners/network_hero.jpg");
+    background-image: url("../../../../assets/images/banners/network_hero.webp");
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;

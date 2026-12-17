@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router";
 import "./WhyChoose.css";
-import Logo from "../../../assets/images/logo.png";
+import Logo from "../../../assets/images/logo.webp";
 import {
   MdArrowForward,
   MdQuestionAnswer,
@@ -10,12 +10,12 @@ import {
   MdPause,
   MdPlayArrow,
 } from "react-icons/md";
-import HomeworkImg from "../../../assets/images/homework.png";
-import GraduationImg from "../../../assets/images/graduation.png";
-import HistoryBook from "../../../assets/images/history-book.png";
-import OwnerImg from "../../../assets/images/owner.png";
-import HeroTwo from "../../../assets/images/hero_two.png";
-import HeroOne from "../../../assets/images/hero_one.png";
+import HomeworkImg from "../../../assets/images/homework.webp";
+import GraduationImg from "../../../assets/images/graduation.webp";
+import HistoryBook from "../../../assets/images/history-book.webp";
+import OwnerImg from "../../../assets/images/owner.webp";
+import HeroTwo from "../../../assets/images/hero_two.webp";
+import HeroOne from "../../../assets/images/hero_one.webp";
 
 const AUTO_PLAY_DURATION = 5500; // ms per tab
 
@@ -182,7 +182,11 @@ export const WhyChooseSection = () => {
             <img
               src={Logo}
               alt="Future Foundation School Logo"
+              width="320"
+              height="320"
               className="iskl_panel_emblem_logo"
+              loading="lazy"
+              decoding="async"
             />
             <div className="iskl_panel_tagline">
               <span className="iskl_panel_subtag">Why Choose</span>
@@ -221,7 +225,11 @@ export const WhyChooseSection = () => {
                 <img
                   src={current.image}
                   alt={current.imageAlt}
+                  width="600"
+                  height="400"
                   className="iskl_feature_card_img"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <div className="iskl_feature_card_overlay" />
 

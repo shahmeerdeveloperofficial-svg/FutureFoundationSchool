@@ -1,32 +1,33 @@
 import React, { useState, useEffect, useRef } from "react";
 import "./Hero.css";
 import Dream from "../../../assets/video/DREAM.mp4";
-import Hero from "../../../assets/images/hero_one.png";
-import Hero_one from "../../../assets/images/hero_two.png";
-import Hero_two from "../../../assets/images/hero.png";
-import Hero_line from "../../../assets/images/hero_line.png";
-import Hero_rocket from "../../../assets/images/hero_rocket.png";
-import Hero_Img_one from "../../../assets/images/hero_img_one.png";
-import hero_img from "../../../assets/images/hero_img.png";
-import Hero_ellipse from "../../../assets/images/hero_ellipse.png";
+import Hero from "../../../assets/images/hero_one.webp";
+import Hero_one from "../../../assets/images/hero_two.webp";
+import Hero_two from "../../../assets/images/hero.webp";
+import Hero_line from "../../../assets/images/hero_line.webp";
+import Hero_rocket from "../../../assets/images/hero_rocket.webp";
+import Hero_Img_one from "../../../assets/images/hero_img_one.webp";
+import hero_img from "../../../assets/images/hero_img.webp";
+import Hero_ellipse from "../../../assets/images/hero_ellipse.webp";
 import { MdArrowForward } from "react-icons/md";
-import AOS from "aos";
-import "aos/dist/aos.css";
 
 export const HeroSection = () => {
   const [videoSrc, setVideoSrc] = useState(null);
 
   useEffect(() => {
-    AOS.init({
-      offset: 300,
-      duration: 1000,
-    });
+    const startVideo = () => {
+      if ("requestIdleCallback" in window) {
+        window.requestIdleCallback(() => setVideoSrc(Dream), { timeout: 3500 });
+      } else {
+        setTimeout(() => setVideoSrc(Dream), 2500);
+      }
+    };
 
-    // Defer video stream until after critical page paint
-    const timer = setTimeout(() => {
-      setVideoSrc(Dream);
-    }, 600);
-    return () => clearTimeout(timer);
+    if (document.readyState === "complete") {
+      startVideo();
+    } else {
+      window.addEventListener("load", startVideo, { once: true });
+    }
   }, []);
 
   const [modalOpen, setModalOpen] = useState(false);
@@ -94,17 +95,17 @@ export const HeroSection = () => {
         </svg>
       </div>
       <div className="container position-relative hero_div ">
-        <img src={Hero_line} alt="" className="hero_line_img " aria-hidden="true" />
-        <img src={Hero_rocket} alt="" className="hero_rocket_img " aria-hidden="true" />
+        <img src={Hero_line} alt="" width="629" height="96" className="hero_line_img " aria-hidden="true" loading="lazy" decoding="async" />
+        <img src={Hero_rocket} alt="" width="89" height="89" className="hero_rocket_img " aria-hidden="true" loading="lazy" decoding="async" />
         <div className="row">
           <div className="col-lg-6 ps-4 pe-4 ps-sm-0 pe-sm-0" data-aos="fade-left">
             <p className="hero_title">About Us</p>
-            <h1 className="hero_sub_title">A Leading School Chain in Pakistan</h1>
+            <h1 className="hero_sub_title">A Leading School Chain in Pakistan – Future Foundation School</h1>
             <p className="hero_desp">
-              In 1998, Future Foundation School began its journey to fulfill the visionary goals set by the leadership of Mr &amp; Mrs Rana Sohail Ahmed. Since then, by the grace of Allah Almighty, the institution has grown continuously.
+              Future Foundation School began in 1998 under the vision of Mr. &amp; Mrs. Rana Sohail Ahmed. With dedicated mentors and modern classrooms, our school network has grown across Pakistan.
             </p>
             <p className="hero_desp pt-4">
-              Over the years, the school has consistently achieved its educational and societal milestones. We remain deeply committed to promoting National and Islamic values while uplifting educational standards across the country.
+              We focus on academic quality, strong character, and Islamic values. Our teachers help every child discover their talents and prepare for a bright, successful future.
             </p>
             <button
               className="hero_btn"
@@ -122,10 +123,10 @@ export const HeroSection = () => {
             className="col-lg-6 d-flex justify-content-center position-relative mt-4 mt-sm-4 mt-md-4 mt-lg-0"
             data-aos="fade-right"
           >
-            <img src={Hero_Img_one} alt="" className="hero_second_img" aria-hidden="true" loading="lazy" decoding="async" />
-            <img src={hero_img} alt="Future Foundation School Students" className="hero_main_img" fetchPriority="high" decoding="async" />
-            <img src={Hero_ellipse} alt="" className="hero_ellipse" aria-hidden="true" decoding="async" />
-            <img src={Hero_ellipse} alt="" className="hero_ellipse_one" aria-hidden="true" decoding="async" />
+            <img src={Hero_Img_one} alt="" width="475" height="521" className="hero_second_img" aria-hidden="true" loading="lazy" decoding="async" />
+            <img src={hero_img} alt="Future Foundation School Students" width="486" height="547" className="hero_main_img" fetchpriority="high" loading="eager" decoding="async" />
+            <img src={Hero_ellipse} alt="" width="92" height="92" className="hero_ellipse" aria-hidden="true" loading="lazy" decoding="async" />
+            <img src={Hero_ellipse} alt="" width="92" height="92" className="hero_ellipse_one" aria-hidden="true" loading="lazy" decoding="async" />
           </div>
         </div>
       </div>

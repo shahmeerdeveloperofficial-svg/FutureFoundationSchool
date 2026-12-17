@@ -1,7 +1,7 @@
-import Montessori from "../assets/images/curiculum/1.png";
-import Digital from "../assets/images/curiculum/2.png";
-import Steam from "../assets/images/curiculum/4.png";
-import Quran from "../assets/images/curiculum/8.png";
+import Montessori from "../assets/images/curiculum/1.webp";
+import Digital from "../assets/images/curiculum/2.webp";
+import Steam from "../assets/images/curiculum/4.webp";
+import Quran from "../assets/images/curiculum/8.webp";
 
 export const RadioButton = [
   { id: "all", label: "All" },

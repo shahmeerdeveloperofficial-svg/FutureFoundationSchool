@@ -1,7 +1,7 @@
 @import url('../../../App.css');
 
 .hero_lms_bg {
-    background-image: url("../../../assets/images/Lms/heo.png");
+    background-image: url("../../../assets/images/Lms/heo.webp");
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
@@ -52,7 +52,7 @@
     height: 85px;
     left: 0;
     bottom: -2px;
-    mask-image: url("../../../assets/images/Lms/cloud.png");
+    mask-image: url("../../../assets/images/Lms/cloud.webp");
     mask-repeat: repeat-x; 
     mask-size: contain;
     mask-position: center;

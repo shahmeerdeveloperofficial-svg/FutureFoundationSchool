@@ -2,16 +2,8 @@ import React, { useEffect } from "react";
 import "./About.css";
 import TalentHuntLeft from "../../../../assets/images/holistic/talent_hunt_left.svg";
 import TalentHuntRight from "../../../../assets/images/holistic/talent_hunt_right.svg";
-import AOS from "aos";
-import "aos/dist/aos.css";
 
 export const AboutSection = () => {
-  useEffect(() => {
-    AOS.init({
-      offset: 300,
-      duration: 1000,
-    });
-  }, []);
 
   return (
     <div className="container-fluid py-5 bg-talenthunt-color">
@@ -19,11 +11,11 @@ export const AboutSection = () => {
         <div className="row align-items-center justify-content-center">
           <div className="col-lg-3 col-md-4 d-none d-md-flex justify-content-center" data-aos="fade-right">
             <div className="talenthunt-img-wrapper">
-              <img src={TalentHuntLeft} alt="Multiple Intelligences Framework" className="talenthunt-side-img img-fluid" />
+              <img src={TalentHuntLeft} alt="Multiple Intelligences Framework" className="talenthunt-side-img img-fluid"  width="500" height="500" loading="lazy" decoding="async"/>
             </div>
           </div>
           <div className="col-lg-6 col-md-8 d-flex flex-column align-items-center text-center px-lg-4" data-aos="fade-up">
-            <h1 className="talenthunt-about-title">Intellectual Development: The Talent Hunt</h1>
+            <h2 className="talenthunt-about-title">Intellectual Development &amp; Annual Talent Hunt Program</h2>
             <div className="talenthunt-title-line"></div>
             <blockquote className="talenthunt-quote">
               "The purpose of school should be to develop intelligences and to help people reach vocational and personal goals appropriate to their particular spectrum of intelligence. People who are helped to do so, I believe, feel more engaged and competent and therefore more inclined to serve society in a constructive way."
@@ -43,7 +35,7 @@ export const AboutSection = () => {
           </div>
           <div className="col-lg-3 col-md-4 d-none d-lg-flex justify-content-center" data-aos="fade-left">
             <div className="talenthunt-img-wrapper">
-              <img src={TalentHuntRight} alt="Talent Development & Excellence" className="talenthunt-side-img img-fluid" />
+              <img src={TalentHuntRight} alt="Talent Development & Excellence" className="talenthunt-side-img img-fluid"  width="500" height="500" loading="lazy" decoding="async"/>
             </div>
           </div>
         </div>

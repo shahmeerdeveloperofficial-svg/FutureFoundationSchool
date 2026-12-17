@@ -1,13 +1,11 @@
 import React, { useState, useEffect, useRef } from "react";
 import "./News.css";
-import News from "../../../assets/images/news.png";
-import Line from "../../../assets/images/history_line.png";
-import Rocket from "../../../assets/images/history_rocket.png";
-import News_water from "../../../assets/images/news_water.png";
-import News_bulb from "../../../assets/images/news_bulb.png";
-import Homework from "../../../assets/images/homework.png";
-import AOS from "aos";
-import "aos/dist/aos.css";
+import News from "../../../assets/images/news.webp";
+import Line from "../../../assets/images/history_line.webp";
+import Rocket from "../../../assets/images/history_rocket.webp";
+import News_water from "../../../assets/images/news_water.webp";
+import News_bulb from "../../../assets/images/news_bulb.webp";
+import Homework from "../../../assets/images/homework.webp";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Slider from "react-slick";
@@ -15,14 +13,7 @@ import { NewsData, NewsDataSlider } from "../../../Data/pro";
 import { MdArrowForward, MdArrowBack } from "react-icons/md";
 
 export const NewsSection = () => {
-  const isStaticRender = typeof window === "undefined";
-
-  useEffect(() => {
-    AOS.init({
-      offset: 300,
-      duration: 1000,
-    });
-  }, []); // Run this effect only once when the component mounts
+  const isStaticRender = typeof window === "undefined"; // Run this effect only once when the component mounts
 
   const [activeSlide, setActiveSlide] = useState(0);
   const sliderRef = useRef(null);
@@ -53,9 +44,9 @@ export const NewsSection = () => {
 
   return (
     <div className="container-fluid news_main p-0">
-      <img src={News} alt="" className="news_img" />
-      <img src={Line} alt="" className="news_line" />
-      <img src={Rocket} alt="" className="news_rocket" />
+      <img src={News} alt="" width="500" height="500" className="news_img" aria-hidden="true" loading="lazy" decoding="async" />
+      <img src={Line} alt="" width="629" height="96" className="news_line" aria-hidden="true" loading="lazy" decoding="async" />
+      <img src={Rocket} alt="" width="89" height="89" className="news_rocket" aria-hidden="true" loading="lazy" decoding="async" />
       <div className="container news_content">
         <div className="d-flex align-items-center justify-content-between">
           <p className="news_title">School News & Events</p>
@@ -126,9 +117,9 @@ export const NewsSection = () => {
           </div>
         </div>
       </div>
-      <img src={News_water} alt="" className="news_water_img" />
-      <img src={News_bulb} alt="" className="news_bulb_img" />
-      <img src={Homework} alt="" className="news_homework_img" />
+      <img src={News_water} alt="" width="128" height="128" className="news_water_img" aria-hidden="true" loading="lazy" decoding="async" />
+      <img src={News_bulb} alt="" width="128" height="128" className="news_bulb_img" aria-hidden="true" loading="lazy" decoding="async" />
+      <img src={Homework} alt="" width="128" height="128" className="news_homework_img" aria-hidden="true" loading="lazy" decoding="async" />
     </div>
   );
 };

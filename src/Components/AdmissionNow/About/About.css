@@ -1,24 +1,86 @@
 @import url('../../../App.css');
 
+.portal_section_wrapper {
+  background: linear-gradient(180deg, #F8FAFC 0%, #EAF2FD 100%);
+  padding: 36px 16px 64px;
+}
+
+.portal_tabs_bar {
+  max-width: 720px;
+  margin: 0 auto 30px;
+  background: #ffffff;
+  border: 1px solid rgba(11, 67, 189, 0.14);
+  border-radius: 999px;
+  padding: 6px;
+  display: flex;
+  gap: 8px;
+  box-shadow: 0 10px 28px rgba(6, 29, 82, 0.08);
+}
+
+.portal_tab_btn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: #061D52;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 12px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.25s ease;
+}
+
+.portal_tab_btn:hover {
+  background: rgba(11, 67, 189, 0.08);
+}
+
+.portal_tab_btn.is-active {
+  background: linear-gradient(135deg, #061D52 0%, #0B43BD 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(11, 67, 189, 0.28);
+}
+
 .admission-form {
-  max-width: 1200px;
-  margin: 40px auto;
-  font-family: "Poppins", sans-serif;
-  padding: 0 20px;
+  max-width: 1120px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 22px;
+  border: 1px solid rgba(11, 67, 189, 0.14);
+  box-shadow: 0 18px 45px rgba(6, 29, 82, 0.08);
+  font-family: "Montserrat", sans-serif;
+  padding: clamp(22px, 4vw, 42px);
 }
 
 .form-title {
-  font-family: "Montserrat";
+  font-family: "Montserrat", sans-serif;
   text-align: center;
-  font-size: 36px;
-  font-weight: 700;
+  font-size: clamp(1.55rem, 3vw, 2.2rem);
+  font-weight: 800;
+  color: #061D52;
+  margin-bottom: 8px;
 }
+
+.form-subtitle {
+  text-align: center;
+  color: #475569;
+  font-size: 0.96rem;
+  max-width: 640px;
+  margin: 0 auto 28px;
+}
+
 .admission-form .form-group label,
 .admission-form label {
-    font-family: "RecoletaAlt", "Poppins", sans-serif;
+  font-family: "Montserrat", sans-serif;
+  color: #1E293B;
 }
+
 .form-title span {
-  color: #ffba4b;
+  color: #D4AF37;
 }
 
 .form-row {
@@ -30,7 +92,7 @@
 
 .form-group {
   flex: 1;
-  min-width: 260px;
+  min-width: 240px;
   display: flex;
   flex-direction: column;
 }
@@ -38,47 +100,62 @@
 .form-group label {
   margin-bottom: 6px;
   font-weight: 600;
+  font-size: 0.88rem;
 }
 
 .form-group input,
 .form-group select,
-textarea {
-  padding: 12px;
-  border-radius: 6px;
-  border: 1px solid #d7d7d7;
+.admission-form textarea {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #CBD5E1;
   font-size: 15px;
   width: 100%;
   box-sizing: border-box;
   transition: 0.2s ease;
+  font-family: "Montserrat", sans-serif;
 }
 
 /* Input Focus Effect */
 .form-group input:focus,
 .form-group select:focus,
-textarea:focus {
-  border-color: #ffba4b;
+.admission-form textarea:focus {
+  border-color: #0B43BD;
   outline: none;
-  box-shadow: 0 0 5px rgba(255, 186, 75, 0.4);
+  box-shadow: 0 0 0 3px rgba(11, 67, 189, 0.14);
 }
 
-textarea {
-  height: 180px;
+.admission-form textarea {
+  height: 150px;
   resize: vertical;
 }
 
 .submit-btn {
-  background-color: #ffba4b;
+  background: linear-gradient(135deg, #F8D15E 0%, #D4AF37 100%);
+  color: #061D52;
   border: none;
-  padding: 12px 35px;
-  font-size: 18px;
-  border-radius: 8px;
+  padding: 13px 38px;
+  font-size: 1rem;
+  border-radius: 999px;
   cursor: pointer;
-  font-weight: bold;
-  display: block;
-  margin: 25px auto 0 auto;
-  transition: 0.2s;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 26px auto 0 auto;
+  box-shadow: 0 8px 22px rgba(212, 175, 55, 0.35);
+  transition: 0.25s ease;
 }
 
 .submit-btn:hover {
-  background-color: #f0a53c;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(212, 175, 55, 0.5);
+}
+
+@media (max-width: 575.98px) {
+  .portal_tabs_bar {
+    flex-direction: column;
+    border-radius: 16px;
+  }
 }
