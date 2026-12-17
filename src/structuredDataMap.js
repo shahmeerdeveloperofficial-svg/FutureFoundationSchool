@@ -7,8 +7,16 @@
  * - Google Rich Results Specifications (Course, BreadcrumbList, EducationalOrganization, ProfilePage)
  */
 
+import { videos } from "./Data/videos.js";
+
 const BASE_URL = "https://futurefoundationschool.edu.pk";
 const LOGO_URL = `${BASE_URL}/logo.png`;
+
+function toAbsoluteUrl(pathOrUrl) {
+  if (!pathOrUrl) return LOGO_URL;
+  if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;
+  return `${BASE_URL}${pathOrUrl.startsWith("/") ? pathOrUrl : `/${pathOrUrl}`}`;
+}
 
 export const schoolProvider = {
   "@type": "EducationalOrganization",
@@ -832,7 +840,41 @@ export const structuredDataMap = {
     ]
   },
 
-  // 25. Dedicated Video Watch Page: Campus Life & Learning Environment
+  // 25. Videos Listing Page: /videos
+  "/videos": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${BASE_URL}/videos#webpage`,
+        "url": `${BASE_URL}/videos`,
+        "name": "School Videos & Event Highlights | Future Foundation School",
+        "description": "Watch videos from Future Foundation School & College: annual sports day, prize distribution, model exhibitions, Talent Hunt and student activities in Pakistan.",
+        "isPartOf": { "@id": `${BASE_URL}/#website` },
+        "about": { "@id": `${BASE_URL}/#school` },
+        "inLanguage": "en",
+        "breadcrumb": { "@id": `${BASE_URL}/videos#breadcrumb` }
+      },
+      createBreadcrumbs([
+        { name: "Home", url: `${BASE_URL}/` },
+        { name: "Videos", url: `${BASE_URL}/videos` }
+      ]),
+      {
+        "@type": "ItemList",
+        "@id": `${BASE_URL}/videos#itemlist`,
+        "name": "Future Foundation School Videos",
+        "numberOfItems": videos.length,
+        "itemListElement": videos.map((v, idx) => ({
+          "@type": "ListItem",
+          "position": idx + 1,
+          "name": v.title,
+          "url": `${BASE_URL}/videos/${v.slug}`
+        }))
+      }
+    ]
+  },
+
+  // 26. Campus Video Tour Page (excludes background DREAM video from VideoObject per SEO rules)
   "/videos/our-school": {
     "@context": "https://schema.org",
     "@graph": [
@@ -849,33 +891,64 @@ export const structuredDataMap = {
       },
       createBreadcrumbs([
         { name: "Home", url: `${BASE_URL}/` },
+        { name: "Videos", url: `${BASE_URL}/videos` },
         { name: "Campus Video Tour", url: `${BASE_URL}/videos/our-school` }
-      ]),
-      {
+      ])
+    ]
+  },
+
+  ...Object.fromEntries(
+    videos.map((v) => {
+      const cleanTitle = v.title.replace(/\s*\|\s*Future Foundation School.*$/i, "");
+      const pageUrl = `${BASE_URL}/videos/${v.slug}`;
+      const videoObj = {
         "@type": "VideoObject",
-        "@id": `${BASE_URL}/videos/our-school#video`,
-        "name": "Future Foundation School & College: Campus Life & Learning Environment",
-        "description": "An authentic video overview of modern classrooms, early childhood Montessori wings, robotics laboratories, and campus facilities across Future Foundation School & College in Pakistan.",
-        "thumbnailUrl": [
-          `${BASE_URL}/video-thumbnail.webp`
-        ],
-        "uploadDate": "2025-02-15T10:24:28+00:00",
-        "duration": "PT8S",
-        "contentUrl": `${BASE_URL}/website-assets/DREAM-CNumZBha.mp4`,
-        "embedUrl": `${BASE_URL}/videos/our-school`,
-        "inLanguage": "en",
+        "@id": `${pageUrl}#video`,
+        "name": v.title,
+        "description": v.description,
+        "thumbnailUrl": [toAbsoluteUrl(v.thumbnail || v.thumbnailFallback)],
+        "uploadDate": v.uploadDate,
+        "duration": v.duration,
+        ...(v.youtubeId
+          ? { "embedUrl": `https://www.youtube.com/embed/${v.youtubeId}` }
+          : { "contentUrl": toAbsoluteUrl(v.videoFile) }),
         "publisher": {
-          "@type": "EducationalOrganization",
-          "@id": `${BASE_URL}/#school`,
+          "@type": "Organization",
           "name": "Future Foundation School & College",
           "logo": {
             "@type": "ImageObject",
             "url": LOGO_URL
           }
         }
-      }
-    ]
-  },
+      };
+
+      return [
+        `/videos/${v.slug}`,
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebPage",
+              "@id": `${pageUrl}#webpage`,
+              "url": pageUrl,
+              "name": v.title,
+              "description": v.description,
+              "isPartOf": { "@id": `${BASE_URL}/#website` },
+              "about": { "@id": `${BASE_URL}/#school` },
+              "inLanguage": "en",
+              "breadcrumb": { "@id": `${pageUrl}#breadcrumb` }
+            },
+            createBreadcrumbs([
+              { name: "Home", url: `${BASE_URL}/` },
+              { name: "Videos", url: `${BASE_URL}/videos` },
+              { name: cleanTitle, url: pageUrl }
+            ]),
+            videoObj
+          ]
+        }
+      ];
+    })
+  ),
 
   // 26. Staff Careers & Dynamic Job Application Portal
   "/careers": {
