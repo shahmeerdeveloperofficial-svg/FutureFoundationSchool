@@ -27,6 +27,7 @@ import { Franchiseoffer } from "./Pages/Franchiseoffer.jsx";
 import { OurCampuses } from "./Pages/OurCampuses.jsx";
 import { FranchiseModel } from "./Pages/FranchiseModel.jsx";
 import { VideoWatch } from "./Pages/VideoWatch.jsx";
+import { Videos } from "./Pages/Videos.jsx";
 import { Careers } from "./Pages/Careers.jsx";
 
 function ServerApp() {
@@ -57,7 +58,9 @@ function ServerApp() {
       <Route path="/franchise-offer" element={<Franchiseoffer />} />
       <Route path="/our-campuses" element={<OurCampuses />} />
       <Route path="/franchise-model" element={<FranchiseModel />} />
+      <Route path="/videos" element={<Videos />} />
       <Route path="/videos/our-school" element={<VideoWatch />} />
+      <Route path="/videos/:slug" element={<VideoWatch />} />
       <Route path="/careers" element={<Careers />} />
     </Routes>
   );

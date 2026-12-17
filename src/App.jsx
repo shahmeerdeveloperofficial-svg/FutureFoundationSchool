@@ -32,6 +32,7 @@ const Franchiseoffer = lazy(() => import("./Pages/Franchiseoffer.jsx").then(m =>
 const OurCampuses = lazy(() => import("./Pages/OurCampuses.jsx").then(m => ({ default: m.OurCampuses })));
 const FranchiseModel = lazy(() => import("./Pages/FranchiseModel.jsx").then(m => ({ default: m.FranchiseModel })));
 const VideoWatch = lazy(() => import("./Pages/VideoWatch.jsx").then(m => ({ default: m.VideoWatch })));
+const Videos = lazy(() => import("./Pages/Videos.jsx").then(m => ({ default: m.Videos })));
 const Careers = lazy(() => import("./Pages/Careers.jsx").then(m => ({ default: m.Careers })));
 
 function App() {
@@ -107,7 +108,9 @@ function App() {
         <Route path="/franchise-offer" element={<Franchiseoffer />} />
         <Route path="/franchise-model" element={<FranchiseModel />} />
         <Route path="/our-campuses" element={<OurCampuses />} />
+        <Route path="/videos" element={<Videos />} />
         <Route path="/videos/our-school" element={<VideoWatch />} />
+        <Route path="/videos/:slug" element={<VideoWatch />} />
         <Route path="/careers" element={<Careers />} />
         <Route path="*" element={<Home />} />
       </Routes>

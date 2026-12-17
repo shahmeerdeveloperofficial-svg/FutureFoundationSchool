@@ -1,3 +1,5 @@
+import { videos } from "./Data/videos.js";
+
 export const routePaths = [
   "/",
   "/lms",
@@ -23,6 +25,8 @@ export const routePaths = [
   "/franchise-offer",
   "/franchise-model",
   "/our-campuses",
+  "/videos",
   "/videos/our-school",
+  ...videos.map((v) => `/videos/${v.slug}`),
   "/careers",
 ];

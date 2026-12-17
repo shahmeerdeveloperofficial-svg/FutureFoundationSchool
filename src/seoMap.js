@@ -1,3 +1,15 @@
+import { videos } from "./Data/videos.js";
+
+const videoSeoEntries = Object.fromEntries(
+  videos.map((v) => [
+    `/videos/${v.slug}`,
+    {
+      title: v.title,
+      description: v.description,
+    },
+  ])
+);
+
 export const seoMap = {
   "/": {
     title: "Future Foundation School & College | Premier School Network",
@@ -119,11 +131,17 @@ export const seoMap = {
     description:
       "Apply for admissions from Play Group to F.Sc. and begin your child's educational journey with Future Foundation Schools.",
   },
+  "/videos": {
+    title: "School Videos & Event Highlights | Future Foundation School",
+    description:
+      "Watch videos from Future Foundation School & College: annual sports day, prize distribution, model exhibitions, Talent Hunt and student activities in Pakistan.",
+  },
   "/videos/our-school": {
     title: "Campus Video Tour | Future Foundation School & College",
     description:
       "Watch an authentic video tour of campus life, modern classrooms, robotics labs, and student activities across Future Foundation School & College campuses in Pakistan.",
   },
+  ...videoSeoEntries,
   "/careers": {
     title: "Careers & Staff Job Application | Future Foundation School & College",
     description:
