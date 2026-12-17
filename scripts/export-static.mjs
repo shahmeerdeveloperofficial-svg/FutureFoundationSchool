@@ -5,6 +5,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { routePaths } from "../src/routePaths.js";
 import { seoMap } from "../src/seoMap.js";
 import { structuredDataMap } from "../src/structuredDataMap.js";
+import { generateSitemaps } from "./generate-sitemaps.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -272,6 +273,7 @@ function outputPathForRoute(routePath) {
   return path.join(outDir, cleanRoute, "index.html");
 }
 
+generateSitemaps();
 run("npm run build:vite");
 run("npx vite build --ssr src/entry-server.jsx --outDir dist-ssr");
 

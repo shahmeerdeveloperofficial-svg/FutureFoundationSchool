@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://futurefoundationschool.edu.pk/sitemap.xml
+Sitemap: https://futurefoundationschool.edu.pk/video-sitemap.xml
