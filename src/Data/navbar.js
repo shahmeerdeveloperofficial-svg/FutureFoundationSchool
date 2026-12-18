@@ -46,10 +46,6 @@ const navbarlinks = [
     link: "/facilities",
   },
   {
-    label: "Careers",
-    link: "/careers",
-  },
-  {
     label: "School Network",
     menuItems: [
       { label: "Silent Features", link: "/franchise-offer" },

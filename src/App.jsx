@@ -48,6 +48,7 @@ function App() {
         throttleDelay: 99,
         debounceDelay: 50,
       });
+      AOS.refreshHard();
     } catch {}
   }, []);
 

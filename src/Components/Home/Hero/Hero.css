@@ -1,18 +1,17 @@
 @import url('../../../App.css');
 
 .hero_main_div {
-    margin-top: 101px;
+    margin-top: 108px;
     background: var(--blueColor);
 }
 
 .video_container {
     width: 100%;
-    aspect-ratio: 16 / 9;
-    max-height: 80vh;
+    height: auto;
     overflow: hidden;
     position: relative;
     line-height: 0;
-    background: #061D52;
+    background: #000;
 }
 
 video,

@@ -99,7 +99,7 @@ export const HeroSection = () => {
         <img src={Hero_line} alt="" width="629" height="96" className="hero_line_img " aria-hidden="true" loading="lazy" decoding="async" />
         <img src={Hero_rocket} alt="" width="89" height="89" className="hero_rocket_img " aria-hidden="true" loading="lazy" decoding="async" />
         <div className="row">
-          <div className="col-lg-6 ps-4 pe-4 ps-sm-0 pe-sm-0" data-aos="fade-left">
+          <div className="col-lg-6 ps-4 pe-4 ps-sm-0 pe-sm-0">
             <p className="hero_title">About Us</p>
             <h1 className="hero_sub_title">A Leading School Chain in Pakistan – Future Foundation School</h1>
             <p className="hero_desp">
@@ -122,7 +122,6 @@ export const HeroSection = () => {
           </div>
           <div
             className="col-lg-6 d-flex justify-content-center position-relative mt-4 mt-sm-4 mt-md-4 mt-lg-0"
-            data-aos="fade-right"
           >
             <img src={Hero_Img_one} alt="" width="475" height="521" className="hero_second_img" aria-hidden="true" loading="lazy" decoding="async" />
             <img src={hero_img} alt="Future Foundation School Students" width="486" height="547" className="hero_main_img" fetchpriority="high" loading="eager" decoding="async" />
